@@ -4,6 +4,10 @@
     <Filter Include="Source Files"><UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier></Filter>
     <Filter Include="Header Files"><UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier></Filter>
     <Filter Include="Header Files\Lab"><UniqueIdentifier>{5b1e7c1a-2f0a-4b8e-9a51-3c8d0f6e1a01}</UniqueIdentifier></Filter>
+    <Filter Include="M1"><UniqueIdentifier>{a1e5c001-1111-4c11-9a11-000000000001}</UniqueIdentifier></Filter>
+    <Filter Include="M2"><UniqueIdentifier>{a1e5c001-2222-4c22-9a22-000000000002}</UniqueIdentifier></Filter>
+    <Filter Include="M3"><UniqueIdentifier>{a1e5c001-3333-4c33-9a33-000000000003}</UniqueIdentifier></Filter>
+    <Filter Include="M4"><UniqueIdentifier>{a1e5c001-4444-4c44-9a44-000000000004}</UniqueIdentifier></Filter>
     <Filter Include="Shaders"><UniqueIdentifier>{086684e8-5469-4cbd-9902-c5b698bd4b88}</UniqueIdentifier></Filter>
   </ItemGroup>
   <ItemGroup>
@@ -16,19 +20,19 @@
     <ClInclude Include="model.h"><Filter>Header Files\Lab</Filter></ClInclude>
     <ClInclude Include="shader.h"><Filter>Header Files\Lab</Filter></ClInclude>
     <ClInclude Include="stb_image.h"><Filter>Header Files\Lab</Filter></ClInclude>
-    <ClInclude Include="globals.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="scene.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="player.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="audio.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="camera_control.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="ui_buttons.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="lights.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="interaction.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="horror.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="objects_m1.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="objects_m2.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="objects_m3.h"><Filter>Header Files</Filter></ClInclude>
-    <ClInclude Include="objects_m4.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="M1\globals.h"><Filter>M1</Filter></ClInclude>
+    <ClInclude Include="M1\scene.h"><Filter>M1</Filter></ClInclude>
+    <ClInclude Include="M1\player.h"><Filter>M1</Filter></ClInclude>
+    <ClInclude Include="M1\audio.h"><Filter>M1</Filter></ClInclude>
+    <ClInclude Include="M2\camera_control.h"><Filter>M2</Filter></ClInclude>
+    <ClInclude Include="M2\ui_buttons.h"><Filter>M2</Filter></ClInclude>
+    <ClInclude Include="M3\lights.h"><Filter>M3</Filter></ClInclude>
+    <ClInclude Include="M4\interaction.h"><Filter>M4</Filter></ClInclude>
+    <ClInclude Include="M4\horror.h"><Filter>M4</Filter></ClInclude>
+    <ClInclude Include="M1\objects_m1.h"><Filter>M1</Filter></ClInclude>
+    <ClInclude Include="M2\objects_m2.h"><Filter>M2</Filter></ClInclude>
+    <ClInclude Include="M3\objects_m3.h"><Filter>M3</Filter></ClInclude>
+    <ClInclude Include="M4\objects_m4.h"><Filter>M4</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\model.vert"><Filter>Shaders</Filter></None>

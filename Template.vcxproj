@@ -88,7 +88,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)M1;$(ProjectDir)M2;$(ProjectDir)M3;$(ProjectDir)M4;$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -103,7 +103,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)M1;$(ProjectDir)M2;$(ProjectDir)M3;$(ProjectDir)M4;$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -118,7 +118,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)M1;$(ProjectDir)M2;$(ProjectDir)M3;$(ProjectDir)M4;$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -139,7 +139,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)M1;$(ProjectDir)M2;$(ProjectDir)M3;$(ProjectDir)M4;$(ProjectDir)include;$(ProjectDir)External\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
@@ -169,19 +169,19 @@
     <ClInclude Include="model.h" />
     <ClInclude Include="shader.h" />
     <ClInclude Include="stb_image.h" />
-    <ClInclude Include="globals.h" />
-    <ClInclude Include="scene.h" />
-    <ClInclude Include="player.h" />
-    <ClInclude Include="audio.h" />
-    <ClInclude Include="camera_control.h" />
-    <ClInclude Include="ui_buttons.h" />
-    <ClInclude Include="lights.h" />
-    <ClInclude Include="interaction.h" />
-    <ClInclude Include="horror.h" />
-    <ClInclude Include="objects_m1.h" />
-    <ClInclude Include="objects_m2.h" />
-    <ClInclude Include="objects_m3.h" />
-    <ClInclude Include="objects_m4.h" />
+    <ClInclude Include="M1\globals.h" />
+    <ClInclude Include="M1\scene.h" />
+    <ClInclude Include="M1\player.h" />
+    <ClInclude Include="M1\audio.h" />
+    <ClInclude Include="M2\camera_control.h" />
+    <ClInclude Include="M2\ui_buttons.h" />
+    <ClInclude Include="M3\lights.h" />
+    <ClInclude Include="M4\interaction.h" />
+    <ClInclude Include="M4\horror.h" />
+    <ClInclude Include="M1\objects_m1.h" />
+    <ClInclude Include="M2\objects_m2.h" />
+    <ClInclude Include="M3\objects_m3.h" />
+    <ClInclude Include="M4\objects_m4.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="shaders\model.vert" />
