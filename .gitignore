@@ -1,0 +1,10 @@
+# Visual Studio build output and user files
+.vs/
+x64/
+Debug/
+Release/
+Template/
+*.vcxproj.user
+*.suo
+*.VC.db
+*.ipch

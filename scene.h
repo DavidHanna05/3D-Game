@@ -1,0 +1,57 @@
+#pragma once
+#include <vector>
+#include <string>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include "model.h"
+#include "shader.h"
+
+enum AnimType { ANIM_NONE, ANIM_TRANSLATE, ANIM_ROTATE, ANIM_SPIN, ANIM_SCALE, ANIM_COLOR };
+
+struct SceneObject {
+    std::string name;
+    Model* model = nullptr;
+
+    // base transform (initial state)
+    glm::vec3 position = glm::vec3(0.0f);
+    glm::vec3 rotation = glm::vec3(0.0f);   // degrees around x, y, z
+    glm::vec3 scale    = glm::vec3(1.0f);
+
+    // current animation state (added on top of the base; reset to these defaults)
+    glm::vec3 animOffset   = glm::vec3(0.0f);
+    glm::vec3 animRotation = glm::vec3(0.0f);
+    float     animScale    = 1.0f;
+    glm::vec3 tint         = glm::vec3(1.0f); // multiplied with the texture color in model.frag
+
+    // interaction data (filled by the owner in objects_mX.h)
+    bool      interactive = false;
+    AnimType  animType    = ANIM_NONE;
+    glm::vec3 animTarget  = glm::vec3(0.0f); // offset / rotation degrees / spin axis / color
+    float     animTargetScale = 1.0f;        // for ANIM_SCALE
+    float     range       = 3.0f;            // max distance to interact
+    float     maxAngle    = 35.0f;           // max degrees between player facing and object
+    glm::vec3 viewCamPos    = glm::vec3(0.0f); // camera position during the interaction
+    glm::vec3 viewCamTarget = glm::vec3(0.0f); // point the camera looks at
+
+    // horror idle animation (used by M4 when horrorOn)
+    AnimType  horrorType   = ANIM_NONE;
+    glm::vec3 horrorTarget = glm::vec3(0.0f);
+};
+
+struct Scene {
+    std::string name;
+    std::vector<SceneObject> objects;
+    Model* ground = nullptr;
+    glm::vec2 minXZ, maxXZ;       // boundaries for the player
+    glm::vec3 spawnPos;           // where the player starts in this scene
+};
+
+extern Scene scenes[2];
+
+// builds the model matrix: base transform, then animation on top
+glm::mat4 getModelMatrix(const SceneObject& o);
+// draws ground + all objects of scenes[currentScene] with the given shader (sets "model" and "tint")
+void drawScene(Shader& shader);
+// resets every animation field of an object to its default value
+void resetObject(SceneObject& o);
+
