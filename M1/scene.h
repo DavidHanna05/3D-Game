@@ -49,9 +49,43 @@ struct Scene {
 extern Scene scenes[2];
 
 // builds the model matrix: base transform, then animation on top
-glm::mat4 getModelMatrix(const SceneObject& o);
+inline glm::mat4 getModelMatrix(const SceneObject& o)
+{
+    glm::mat4 model = glm::mat4(1.0f);
+    model = glm::translate(model, o.position + o.animOffset);
+    glm::vec3 rot = o.rotation + o.animRotation;
+    model = glm::rotate(model, glm::radians(rot.x), glm::vec3(1.0f, 0.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(rot.y), glm::vec3(0.0f, 1.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(rot.z), glm::vec3(0.0f, 0.0f, 1.0f));
+    model = glm::scale(model, o.scale * o.animScale);
+    return model;
+}
+
 // draws ground + all objects of scenes[currentScene] with the given shader (sets "model" and "tint")
-void drawScene(Shader& shader);
+inline void drawScene(Shader& shader)
+{
+    Scene& s = scenes[currentScene];
+    if (s.ground != nullptr)
+    {
+        shader.setMat4("model", glm::mat4(1.0f));
+        shader.setVec3("tint", glm::vec3(1.0f));
+        s.ground->Draw(shader);
+    }
+    for (const SceneObject& o : s.objects)
+    {
+        if (o.model == nullptr) continue;
+        shader.setMat4("model", getModelMatrix(o));
+        shader.setVec3("tint", o.tint);
+        o.model->Draw(shader);
+    }
+}
+
 // resets every animation field of an object to its default value
-void resetObject(SceneObject& o);
+inline void resetObject(SceneObject& o)
+{
+    o.animOffset = glm::vec3(0.0f);
+    o.animRotation = glm::vec3(0.0f);
+    o.animScale = 1.0f;
+    o.tint = glm::vec3(1.0f);
+}
 
