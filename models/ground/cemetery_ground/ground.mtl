@@ -1,0 +1,6 @@
+newmtl ground
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.1 0.1 0.1
+Ns 16
+map_Kd ground.png
