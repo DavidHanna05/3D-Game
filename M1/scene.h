@@ -67,11 +67,19 @@ inline void drawScene(Shader& shader)
     Scene& s = scenes[currentScene];
     if (s.ground != nullptr)
     {
-        glm::mat4 groundModel = glm::mat4(1.0f);
-        groundModel = glm::scale(groundModel, glm::vec3(30.0f, 1.0f, 30.0f));
-        shader.setMat4("model", groundModel);
         shader.setVec3("tint", glm::vec3(1.0f));
-        s.ground->Draw(shader);
+        float tileSize = 3.0f;
+        for (float x = s.minXZ.x; x <= s.maxXZ.x; x += tileSize)
+        {
+            for (float z = s.minXZ.y; z <= s.maxXZ.y; z += tileSize)
+            {
+                glm::mat4 groundModel = glm::mat4(1.0f);
+                groundModel = glm::translate(groundModel, glm::vec3(x, -0.02f, z));
+                groundModel = glm::scale(groundModel, glm::vec3(tileSize, 0.05f, tileSize));
+                shader.setMat4("model", groundModel);
+                s.ground->Draw(shader);
+            }
+        }
     }
     for (const SceneObject& o : s.objects)
     {
