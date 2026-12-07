@@ -17,11 +17,13 @@ const glm::vec3 lanternPos     = glm::vec3(-3.0f, 0.0f, 5.0f);    // M2 puts the
 const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);    // M3 puts the candle stand here
 
 // point lights 1-3: the will-o-wisps float in small circles around these points
+// (kept in open space, away from the models, so they do not wash them in one color)
 const glm::vec3 wispCenters[3] = {
-    glm::vec3( 6.0f, 1.5f,  2.0f),
-    glm::vec3(-6.0f, 1.5f, -4.0f),
-    glm::vec3( 1.0f, 1.5f, -8.0f)
+    glm::vec3( 6.0f, 2.5f,  2.0f),
+    glm::vec3(-2.0f, 2.5f,  2.0f),
+    glm::vec3(-4.0f, 2.5f, -9.0f)
 };
+const float wispStrength = 0.5f;    // wisps are soft glows, weaker than the candle
 
 // ---- light switches ----
 inline bool lightAnimOn  = false;   // L key: wisps change color, moon fades in and out
@@ -83,12 +85,12 @@ inline void applyLights(Shader& shader)
 
     // ---------- 1. directional light: the moon ----------
     glm::vec3 moonColor = glm::vec3(0.4f, 0.45f, 0.6f);         // cold blue-white
-    if (currentScene == 1) moonColor = moonColor * 0.6f;        // weaker inside the chapel ruins
+    if (currentScene == 1) moonColor = moonColor * 0.8f;        // a bit weaker inside the chapel ruins
     if (lightAnimOn) moonColor = moonColor * (0.5f + 0.5f * sin(time));   // L: fades in and out
     moonColor = moonColor * glm::mix(1.0f, 0.1f, horrorFade);              // horror: dims to almost dark
 
     shader.setVec3("dirLight.direction", -0.2f, -1.0f, -0.3f);
-    shader.setVec3("dirLight.ambient", moonColor * 0.25f);
+    shader.setVec3("dirLight.ambient", moonColor * 0.35f);       // enough to read the textures in the dark
     shader.setVec3("dirLight.diffuse", moonColor);
     shader.setVec3("dirLight.specular", moonColor * 0.5f);
 
@@ -116,7 +118,7 @@ inline void applyLights(Shader& shader)
         wispColor = glm::mix(wispColor, glm::vec3(1.0f, 0.0f, 0.0f), horrorFade);
         wispPos   = glm::mix(wispPos, playerHead, creep * horrorFade);
 
-        setPointLight(shader, i + 1, wispPos, wispColor);
+        setPointLight(shader, i + 1, wispPos, wispColor * wispStrength);
     }
 
     // ---------- 4. spotlight: the flashlight on the camera ----------
