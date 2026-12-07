@@ -184,8 +184,8 @@
     <ClInclude Include="M4\objects_m4.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="shaders\model.vert" />
-    <None Include="shaders\model.frag" />
+    <None Include="M3\shaders\model.vert" />
+    <None Include="M3\shaders\model.frag" />
     <None Include="shaders\ui.vert" />
     <None Include="shaders\ui.frag" />
   </ItemGroup>

@@ -1,10 +1,38 @@
 #pragma once
-// Bonus sounds (M1): playSound() wrapper (uses miniaudio.h) + background music toggled with M
+// Bonus sounds (M1): playSound() wrapper + background music toggled with M
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#include <windows.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 
-// plays a sound file once
-void playSound(const char* file)
+inline bool musicPlaying = false;
+
+// plays a sound file once asynchronously
+inline void playSound(const char* file)
 {
-    // TODO M1
+    PlaySoundA(file, NULL, SND_FILENAME | SND_ASYNC | SND_NODEFAULT);
+}
+
+// toggles background music loop with M (once per press)
+inline void handleAudioKey(GLFWwindow* window)
+{
+    static bool mWasPressed = false;
+    bool mPressed = glfwGetKey(window, GLFW_KEY_M) == GLFW_PRESS;
+    if (mPressed && !mWasPressed)
+    {
+        if (!musicPlaying)
+        {
+            mciSendStringA("open \"sounds/music.wav\" type waveaudio alias bgm", NULL, 0, NULL);
+            mciSendStringA("play bgm repeat", NULL, 0, NULL);
+            musicPlaying = true;
+        }
+        else
+        {
+            mciSendStringA("stop bgm", NULL, 0, NULL);
+            mciSendStringA("close bgm", NULL, 0, NULL);
+            musicPlaying = false;
+        }
+    }
+    mWasPressed = mPressed;
 }

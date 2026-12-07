@@ -1,0 +1,28 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build (Debug x64)",
+            "type": "process",
+            "command": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
+            "args": [
+                "Template.sln",
+                "/p:Configuration=Debug",
+                "/p:Platform=x64",
+                "/v:minimal",
+                "/nologo"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$msCompile",
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "Run game",
+            "type": "process",
+            "command": "${workspaceFolder}\\x64\\Debug\\Template.exe",
+            "options": { "cwd": "${workspaceFolder}" },
+            "dependsOn": "Build (Debug x64)",
+            "problemMatcher": []
+        }
+    ]
+}

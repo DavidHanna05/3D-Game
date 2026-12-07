@@ -120,8 +120,9 @@ public:
             Zoom = 45.0f;
     }
 
-private:
     // calculates the front vector from the Camera's (updated) Euler Angles
+    // (M2: made public so the camera system can refresh the vectors after setting Yaw/Pitch directly)
+public:
     void updateCameraVectors()
     {
         // calculate the new Front vector
