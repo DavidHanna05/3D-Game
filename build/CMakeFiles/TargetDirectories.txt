@@ -1,3 +1,2 @@
-/home/chrishanna/Documents/GUC-Sem7-proj/Graphics3D/3D-Game/build/CMakeFiles/3D-Game.dir
-/home/chrishanna/Documents/GUC-Sem7-proj/Graphics3D/3D-Game/build/CMakeFiles/edit_cache.dir
-/home/chrishanna/Documents/GUC-Sem7-proj/Graphics3D/3D-Game/build/CMakeFiles/rebuild_cache.dir
+D:/GUC/Semester 7/DMET502 Computer Graphics/Project 2/3D-Game/build/CMakeFiles/edit_cache.dir
+D:/GUC/Semester 7/DMET502 Computer Graphics/Project 2/3D-Game/build/CMakeFiles/rebuild_cache.dir

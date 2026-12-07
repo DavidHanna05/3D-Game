@@ -2,6 +2,7 @@
 // Bonus sounds (M1): playSound() wrapper + background music toggled with M
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+#define NOMINMAX
 #include <windows.h>
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
