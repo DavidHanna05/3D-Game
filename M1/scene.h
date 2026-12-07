@@ -67,7 +67,9 @@ inline void drawScene(Shader& shader)
     Scene& s = scenes[currentScene];
     if (s.ground != nullptr)
     {
-        shader.setMat4("model", glm::mat4(1.0f));
+        glm::mat4 groundModel = glm::mat4(1.0f);
+        groundModel = glm::scale(groundModel, glm::vec3(30.0f, 1.0f, 30.0f));
+        shader.setMat4("model", groundModel);
         shader.setVec3("tint", glm::vec3(1.0f));
         s.ground->Draw(shader);
     }
