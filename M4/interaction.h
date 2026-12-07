@@ -39,9 +39,11 @@ static int findInteractTarget()
 
         if (dist > 0.001f)
         {
-            float cosAngle = glm::dot(facing, toObj / dist);                       // cos of the angle between them
-            float angle = glm::degrees(acos(glm::clamp(cosAngle, -1.0f, 1.0f)));   // angle in degrees
-            if (angle > o.maxAngle) continue;            // check 2: facing it?
+            // check 2: facing it? (same idea as the spotlight cone in the Lighting lab)
+            glm::vec3 objDir = glm::normalize(toObj);                   // direction player -> object
+            float cosTheta = glm::dot(facing, objDir);                   // cos of the angle between them
+            float cutOff = glm::cos(glm::radians(o.maxAngle));           // cos of the allowed angle
+            if (cosTheta < cutOff) continue;                             // outside the cone: skip
         }
 
         if (dist < bestDist) { bestDist = dist; best = i; } // keep the nearest valid one
