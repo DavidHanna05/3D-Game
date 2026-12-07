@@ -1,0 +1,4 @@
+# Scarecrow material (mtl was missing from the download; diffuse map from the source folder)
+newmtl Scarecrow
+Kd 1 1 1
+map_Kd Scarecrow_Difuse.jpg

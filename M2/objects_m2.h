@@ -8,7 +8,7 @@ void addObjectsM2(Scene& cemetery)
     // Lantern (interactive): glow color changes to ghostly green. Sits where M3 puts point light 0.
     SceneObject lantern;
     lantern.name          = "Lantern";
-    lantern.model         = new Model("models/cemetery/lantern/lantern.obj");
+    lantern.model         = new Model("models/cemetery/lantern/lantern-glass.obj");
     lantern.position      = glm::vec3(-4.0f, 0.0f, -4.0f); // TODO: sync with M3's point light 0 at the merge
     lantern.interactive   = true;
     lantern.animType      = ANIM_COLOR;
@@ -48,7 +48,7 @@ void addObjectsM2(Scene& cemetery)
     // Wooden fence (static): a long section along the back of the cemetery
     SceneObject fence;
     fence.name     = "WoodenFence";
-    fence.model    = new Model("models/cemetery/wooden_fence/wooden_fence.obj");
+    fence.model    = new Model("models/cemetery/wooden_fence/fence.obj");
     fence.position = glm::vec3(0.0f, 0.0f, -12.0f);
     fence.scale    = glm::vec3(4.0f, 1.0f, 1.0f);
     cemetery.objects.push_back(fence);
