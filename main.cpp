@@ -85,7 +85,7 @@ int main()
 
     glEnable(GL_DEPTH_TEST);
 
-    Shader modelShader("shaders/model.vert", "shaders/model.frag");
+    Shader modelShader("M3/shaders/model.vert", "M3/shaders/model.frag");
 
     addObjectsM1(scenes[0]);
     addObjectsM2(scenes[0]);

@@ -35,8 +35,8 @@
     <ClInclude Include="M4\objects_m4.h"><Filter>M4</Filter></ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="shaders\model.vert"><Filter>Shaders</Filter></None>
-    <None Include="shaders\model.frag"><Filter>Shaders</Filter></None>
+    <None Include="M3\shaders\model.vert"><Filter>Shaders</Filter></None>
+    <None Include="M3\shaders\model.frag"><Filter>Shaders</Filter></None>
     <None Include="shaders\ui.vert"><Filter>Shaders</Filter></None>
     <None Include="shaders\ui.frag"><Filter>Shaders</Filter></None>
   </ItemGroup>
