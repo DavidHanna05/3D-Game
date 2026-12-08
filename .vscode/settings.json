@@ -1,3 +1,20 @@
 {
-    "cmake.sourceDirectory": "C:/Users/david/Desktop/Project1-2DGame/3D-Game/include/glm"
+    // Play button (Code Runner) on any C/C++ file: build the whole solution and run the game.
+    "code-runner.executorMap": {
+        "cpp": "\"$workspaceRoot\\run.bat\"",
+        "c": "\"$workspaceRoot\\run.bat\""
+    },
+    "code-runner.executorMapByFileExtension": {
+        ".h": "\"$workspaceRoot\\run.bat\"",
+        ".hpp": "\"$workspaceRoot\\run.bat\""
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.saveAllFilesBeforeRun": true,
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
+    // The project is built with Template.sln, not CMake/Makefile; stop those extensions hijacking the buttons.
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false,
+    "cmake.options.statusBarVisibility": "hidden",
+    "makefile.configureOnOpen": false
 }
