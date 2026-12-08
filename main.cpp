@@ -115,6 +115,7 @@ int main()
         handleInteraction(window);
         if (!inInteraction) updatePlayer(window);
         updateInteraction();
+        syncGateDoors();      // both gate doors open together
         updateCamera();
 
         glClearColor(0.02f, 0.02f, 0.05f, 1.0f);

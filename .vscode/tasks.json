@@ -3,18 +3,23 @@
     "tasks": [
         {
             "label": "Build (Debug x64)",
-            "type": "process",
-            "command": "${workspaceFolder}\\run.bat",
-            "args": ["build"],
-            "options": { "cwd": "${workspaceFolder}" },
+            "type": "shell",
+            "command": "\"${workspaceFolder}\\run.bat\" build",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+            },
             "problemMatcher": "$msCompile",
             "group": { "kind": "build", "isDefault": true }
         },
         {
             "label": "Build and run game",
-            "type": "process",
-            "command": "${workspaceFolder}\\run.bat",
-            "options": { "cwd": "${workspaceFolder}" },
+            "type": "shell",
+            "command": "\"${workspaceFolder}\\run.bat\"",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] }
+            },
             "problemMatcher": "$msCompile",
             "group": "test"
         }

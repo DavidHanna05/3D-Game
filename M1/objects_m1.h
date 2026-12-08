@@ -1,6 +1,7 @@
 #pragma once
 // M1 models in Scene A (Cemetery Grounds): iron gate, coffin (interactive), tombstone, dead tree (static)
 #include <fstream>
+#include <functional>
 #include "scene.h"
 #include "player.h"
 
@@ -10,6 +11,79 @@ inline Model* tryLoadModel(const char* path)
     std::ifstream f(path);
     if (!f.good()) return nullptr;
     return new Model(path);
+}
+
+// gives every mesh without a texture a 1x1 texture in its material color (Kd from the .mtl),
+// so color-only models (like the gravekeeper) are not drawn black by the textured shader
+inline void addColorTextures(Model* model, const char* path)
+{
+    if (model == nullptr) return;
+
+    // read the file again with the same flags as model.h, so the meshes come in the same order
+    Assimp::Importer importer;
+    const aiScene* scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenNormals);
+    if (!scene || !scene->mRootNode) return;
+
+    // collect each mesh's material color, walking the nodes the same way as Model::processNode
+    std::vector<glm::vec3> colors;
+    std::function<void(aiNode*)> walk = [&](aiNode* node)
+    {
+        for (unsigned int i = 0; i < node->mNumMeshes; i++)
+        {
+            aiMaterial* material = scene->mMaterials[scene->mMeshes[node->mMeshes[i]]->mMaterialIndex];
+            aiColor3D kd(1.0f, 1.0f, 1.0f);
+            material->Get(AI_MATKEY_COLOR_DIFFUSE, kd);
+            colors.push_back(glm::vec3(kd.r, kd.g, kd.b));
+        }
+        for (unsigned int i = 0; i < node->mNumChildren; i++)
+            walk(node->mChildren[i]);
+    };
+    walk(scene->mRootNode);
+    if (colors.size() != model->meshes.size()) return;   // different order: leave the model as it is
+
+    for (size_t i = 0; i < model->meshes.size(); i++)
+    {
+        Mesh& mesh = model->meshes[i];
+        if (!mesh.textures.empty()) continue;            // already has a real texture
+
+        unsigned char pixel[3] = {
+            (unsigned char)(colors[i].r * 255.0f),
+            (unsigned char)(colors[i].g * 255.0f),
+            (unsigned char)(colors[i].b * 255.0f) };
+
+        Texture tex;
+        glGenTextures(1, &tex.id);
+        glBindTexture(GL_TEXTURE_2D, tex.id);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);           // rows of 3 bytes are not 4-byte aligned
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 1, 1, 0, GL_RGB, GL_UNSIGNED_BYTE, pixel);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        tex.type = "texture_diffuse";
+        tex.path = "color";
+        mesh.textures.push_back(tex);
+    }
+}
+
+// the gate has two doors (two objects); E only animates the nearest one,
+// so every frame the other door copies its movement, mirrored, and both open together
+inline void syncGateDoors()
+{
+    SceneObject* left = nullptr;
+    SceneObject* right = nullptr;
+    for (SceneObject& o : scenes[0].objects)
+    {
+        if (o.name == "iron_gate")       left = &o;
+        if (o.name == "iron_gate_right") right = &o;
+    }
+    if (left == nullptr || right == nullptr) return;
+
+    // whichever door the interaction / horror code moved this frame leads, the other one follows
+    static glm::vec3 lastLeft(0.0f), lastRight(0.0f);
+    if (left->animRotation != lastLeft)        right->animRotation = -left->animRotation;
+    else if (right->animRotation != lastRight) left->animRotation  = -right->animRotation;
+    lastLeft = left->animRotation;
+    lastRight = right->animRotation;
 }
 
 // adds the iron gate, coffin, tombstone, dead tree, player model and both grounds
@@ -28,6 +102,7 @@ inline void addObjectsM1(Scene& cemetery)
     scenes[1].ground = tryLoadModel("models/ground/chapel_floor/ground.obj");
 
     playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper_multicolor.obj");
+    addColorTextures(playerModel, "models/player/gravekeeper/gravekeeper_multicolor.obj"); // model has colors, no texture image
 
     // 1. Iron gate (interactive: rotation - left & right doors)
     SceneObject gate;
@@ -39,8 +114,8 @@ inline void addObjectsM1(Scene& cemetery)
     gate.interactive = true;
     gate.animType = ANIM_ROTATE;
     gate.animTarget = glm::vec3(0.0f, 0.0f, -100.0f);
-    gate.range = 3.5f;
-    gate.maxAngle = 40.0f;
+    gate.range = 4.5f;      // measured to the hinge post, not the middle of the gate
+    gate.maxAngle = 60.0f;  // wide, so facing the middle of the gate still counts
     gate.viewCamPos = glm::vec3(0.0f, 2.0f, 16.0f);
     gate.viewCamTarget = glm::vec3(0.0f, 1.0f, 12.0f);
     gate.horrorType = ANIM_ROTATE;
