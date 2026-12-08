@@ -1,2 +1,0 @@
-D:/GUC/Semester 7/DMET502 Computer Graphics/Project 2/3D-Game/build/CMakeFiles/edit_cache.dir
-D:/GUC/Semester 7/DMET502 Computer Graphics/Project 2/3D-Game/build/CMakeFiles/rebuild_cache.dir
