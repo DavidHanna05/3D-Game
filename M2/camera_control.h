@@ -124,6 +124,11 @@ void updateCamera()
         lookFromAt(camera.Position, lookAt);
         if (flyTimer >= FLY_TIME) { flyActive = false; flyFinished = true; }
     }
+    else if (inInteraction && !flyReturning) {
+        // arrived at the object: stay there during the whole animation, until startCameraReturn()
+        camera.Position = flyToPos;
+        lookFromAt(flyToPos, flyToTarget);
+    }
     else {
         // normal navigation: position from the current mode every frame
         glm::vec3 pos, target;

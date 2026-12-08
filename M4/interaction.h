@@ -15,6 +15,12 @@ enum InteractState { INTER_IDLE, INTER_FLY_TO, INTER_ANIMATE, INTER_HOLD, INTER_
 static InteractState interState = INTER_IDLE; // which step of the interaction we are in
 static int   interIndex = -1;                 // index of the object in scenes[currentScene].objects
 static float interTimer = 0.0f;               // seconds spent in the current step
+static int   interScene = 0;                  // the scene the interaction started in
+
+const float ANIM_TIME = 2.0f;                 // seconds the object animates
+const float HOLD_TIME = 1.0f;                 // seconds it stays in its final state
+const float RETURN_TIME = 1.0f;               // seconds it animates back (same as M2's camera fly)
+const float SPIN_SPEED = 180.0f;              // degrees per second for ANIM_SPIN
 
 // returns the index of the nearest interactive object the player is close to AND facing, or -1
 static int findInteractTarget()
@@ -39,9 +45,11 @@ static int findInteractTarget()
 
         if (dist > 0.001f)
         {
-            float cosAngle = glm::dot(facing, toObj / dist);                       // cos of the angle between them
-            float angle = glm::degrees(acos(glm::clamp(cosAngle, -1.0f, 1.0f)));   // angle in degrees
-            if (angle > o.maxAngle) continue;            // check 2: facing it?
+            // check 2: facing it? (same idea as the spotlight cone in the Lighting lab)
+            glm::vec3 objDir = glm::normalize(toObj);                   // direction player -> object
+            float cosTheta = glm::dot(facing, objDir);                   // cos of the angle between them
+            float cutOff = glm::cos(glm::radians(o.maxAngle));           // cos of the allowed angle
+            if (cosTheta < cutOff) continue;                             // outside the cone: skip
         }
 
         if (dist < bestDist) { bestDist = dist; best = i; } // keep the nearest valid one
@@ -65,15 +73,78 @@ void handleInteraction(GLFWwindow* window)
 
     SceneObject& o = scenes[currentScene].objects[i];
     interIndex = i;
+    interScene = currentScene;
     interTimer = 0.0f;
+    horrorPausedIndex = i;                             // horror mode leaves this object alone meanwhile
+    resetObject(o);                                    // start the interaction from the initial state
     interState = INTER_FLY_TO;                         // step 1: camera flies to the object
     inInteraction = true;                              // blocks WASD and view keys meanwhile
     startCameraFlyTo(o.viewCamPos, o.viewCamTarget);   // M2's camera function
     std::cout << "Interact: " << o.name << std::endl;  // temporary, for testing
 }
 
+// applies the object's animation at progress t (0 = initial state, 1 = final state)
+static void applyAnimation(SceneObject& o, float t)
+{
+    if (o.animType == ANIM_TRANSLATE) o.animOffset   = o.animTarget * t;                         // slide
+    if (o.animType == ANIM_ROTATE)    o.animRotation = o.animTarget * t;                         // turn
+    if (o.animType == ANIM_SCALE)     o.animScale    = glm::mix(1.0f, o.animTargetScale, t);     // grow / shrink
+    if (o.animType == ANIM_COLOR)     o.tint         = glm::mix(glm::vec3(1.0f), o.animTarget, t); // recolor
+    // ANIM_SPIN is continuous, so it is handled in updateInteraction with deltaTime
+}
+
 // runs the interaction state machine: fly-to, animate, hold, return + reset
 void updateInteraction()
 {
-    // TODO M4
+    if (interState == INTER_IDLE) return;                // nothing running
+
+    // the player switched scenes mid-interaction: stop it and reset the object
+    if (interScene != currentScene)
+    {
+        resetObject(scenes[interScene].objects[interIndex]);
+        startCameraReturn();
+        interState = INTER_IDLE;
+        interIndex = -1;
+        horrorPausedIndex = -1;
+        inInteraction = false;
+        return;
+    }
+
+    SceneObject& o = scenes[interScene].objects[interIndex];
+    interTimer += deltaTime;                             // time-based
+
+    if (interState == INTER_FLY_TO)                      // step 1: wait for M2's camera to arrive
+    {
+        if (cameraFlyDone()) { interState = INTER_ANIMATE; interTimer = 0.0f; }
+    }
+    else if (interState == INTER_ANIMATE)                // step 2: animate from 0 to 1 over ANIM_TIME
+    {
+        float t = glm::min(interTimer / ANIM_TIME, 1.0f);
+        if (o.animType == ANIM_SPIN) o.animRotation += o.animTarget * SPIN_SPEED * deltaTime;
+        else                         applyAnimation(o, t);
+        if (interTimer >= ANIM_TIME) { interState = INTER_HOLD; interTimer = 0.0f; }
+    }
+    else if (interState == INTER_HOLD)                   // step 3: short pause in the final state
+    {
+        if (o.animType == ANIM_SPIN) o.animRotation += o.animTarget * SPIN_SPEED * deltaTime;
+        if (interTimer >= HOLD_TIME)
+        {
+            startCameraReturn();                         // M2's camera flies back to normal
+            interState = INTER_RETURN;
+            interTimer = 0.0f;
+        }
+    }
+    else if (interState == INTER_RETURN)                 // step 4: animate back while the camera returns
+    {
+        float t = 1.0f - glm::min(interTimer / RETURN_TIME, 1.0f);   // goes from 1 back to 0
+        if (o.animType != ANIM_SPIN) applyAnimation(o, t);
+        if (interTimer >= RETURN_TIME && cameraFlyDone())
+        {
+            resetObject(o);                              // exact initial state (also stops a spin)
+            interState = INTER_IDLE;
+            interIndex = -1;
+            horrorPausedIndex = -1;                      // horror mode may move it again
+            inInteraction = false;                       // the player can walk again
+        }
+    }
 }
