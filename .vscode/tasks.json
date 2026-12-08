@@ -3,16 +3,13 @@
     "tasks": [
         {
             "label": "Build (Debug x64)",
-            "type": "process",
-            "command": "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\MSBuild\\Current\\Bin\\MSBuild.exe",
-            "args": [
-                "Template.sln",
-                "/p:Configuration=Debug",
-                "/p:Platform=x64",
-                "/v:minimal",
-                "/nologo"
-            ],
-            "options": { "cwd": "${workspaceFolder}" },
+            "type": "shell",
+            // finds Visual Studio's MSBuild (any edition: Community, Professional, Enterprise) and builds Template.sln
+            "command": "$msb = & 'C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\vswhere.exe' -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\\**\\Bin\\MSBuild.exe' | Select-Object -First 1; & $msb Template.sln /p:Configuration=Debug /p:Platform=x64 /v:minimal /nologo; exit $LASTEXITCODE",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] }
+            },
             "problemMatcher": "$msCompile",
             "group": { "kind": "build", "isDefault": true }
         },
