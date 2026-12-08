@@ -41,7 +41,7 @@ void addObjectsM2(Scene& cemetery)
     SceneObject angel;
     angel.name     = "AngelStatue";
     angel.model    = new Model("models/cemetery/angel_statue/angel_statue.obj");
-    angel.position = glm::vec3(-8.0f, 0.0f, 4.0f);
+    angel.position = glm::vec3(-8.0f, 1.0f, 4.0f);
     angel.rotation = glm::vec3(0.0f, 45.0f, 0.0f);
     cemetery.objects.push_back(angel);
 
