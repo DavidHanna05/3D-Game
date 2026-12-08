@@ -34,6 +34,7 @@ inline void addObjectsM1(Scene& cemetery)
     gate.name = "iron_gate";
     gate.model = tryLoadModel("models/cemetery/iron_gate/iron_gate.obj");
     gate.position = glm::vec3(0.0f, 0.0f, 12.0f);
+    gate.scale = glm::vec3(1.5f);
     gate.interactive = true;
     gate.animType = ANIM_ROTATE;
     gate.animTarget = glm::vec3(0.0f, -100.0f, 0.0f);
@@ -50,6 +51,7 @@ inline void addObjectsM1(Scene& cemetery)
     coffin.name = "coffin";
     coffin.model = tryLoadModel("models/cemetery/coffin/coffin.obj");
     coffin.position = glm::vec3(-5.0f, 0.0f, 0.0f);
+    coffin.scale = glm::vec3(1.5f);
     coffin.interactive = true;
     coffin.animType = ANIM_TRANSLATE;
     coffin.animTarget = glm::vec3(1.2f, 0.0f, 0.0f);
@@ -66,12 +68,14 @@ inline void addObjectsM1(Scene& cemetery)
     tombstone.name = "tombstone";
     tombstone.model = tryLoadModel("models/cemetery/tombstone/tombstone.obj");
     tombstone.position = glm::vec3(4.0f, 0.0f, -3.0f);
+    tombstone.scale = glm::vec3(1.5f);
     cemetery.objects.push_back(tombstone);
 
     // 4. Dead tree (static)
     SceneObject tree;
     tree.name = "dead_tree";
-    tree.model = tryLoadModel("models/cemetery/dead_tree/dead_tree.obj");
+    tree.model = tryLoadModel("models/cemetery/dead_tree/dry_branches_medium_01_4k.fbx");
     tree.position = glm::vec3(-8.0f, 0.0f, -6.0f);
+    tree.scale = glm::vec3(1.5f);
     cemetery.objects.push_back(tree);
 }
