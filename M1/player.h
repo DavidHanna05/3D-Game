@@ -63,8 +63,10 @@ inline void drawPlayer(Shader& shader)
     if (camMode == CAM_FIRST_PERSON || playerModel == nullptr) return;
 
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::translate(model, playerPos);
+    model = glm::translate(model, playerPos + glm::vec3(0.0f, 0.29f, 0.0f));
     model = glm::rotate(model, glm::radians(-playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
+    model = glm::rotate(model, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
+    model = glm::scale(model, glm::vec3(0.015f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);

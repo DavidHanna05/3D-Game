@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/3D-Game.dir/link.d "CMakeFiles/3D-Game.dir/main.cpp.o" "CMakeFiles/3D-Game.dir/src/glad.c.o" -o 3D-Game  /usr/lib64/libglfw.so.3.4 /usr/lib64/libassimp.so.6.0.6 -ldl -lpthread -lm -lX11 -lXrandr -lXinerama -lXcursor -lXi /usr/lib64/libz.so -lpugixml -lpoly2tri -lrt -lgcc_s_asneeded -lgcc_s_asneeded

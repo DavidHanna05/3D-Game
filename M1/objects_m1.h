@@ -27,29 +27,47 @@ inline void addObjectsM1(Scene& cemetery)
     scenes[1].spawnPos = glm::vec3(0.0f, 0.0f, 8.0f);
     scenes[1].ground = tryLoadModel("models/ground/chapel_floor/ground.obj");
 
-    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper.obj");
+    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper_multicolor.obj");
 
-    // 1. Iron gate (interactive: rotation)
+    // 1. Iron gate (interactive: rotation - left & right doors)
     SceneObject gate;
     gate.name = "iron_gate";
-    gate.model = tryLoadModel("models/cemetery/iron_gate/iron_gate.obj");
-    gate.position = glm::vec3(0.0f, 0.0f, 12.0f);
+    gate.model = tryLoadModel("models/cemetery/iron_gate/gate.obj");
+    gate.position = glm::vec3(-2.1f, 0.0f, 12.0f);
+    gate.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
+    gate.scale = glm::vec3(0.002f);
     gate.interactive = true;
     gate.animType = ANIM_ROTATE;
-    gate.animTarget = glm::vec3(0.0f, -100.0f, 0.0f);
+    gate.animTarget = glm::vec3(0.0f, 0.0f, -100.0f);
     gate.range = 3.5f;
     gate.maxAngle = 40.0f;
-    gate.viewCamPos = glm::vec3(2.5f, 2.0f, 15.5f);
-    gate.viewCamTarget = gate.position + glm::vec3(0.0f, 1.0f, 0.0f);
+    gate.viewCamPos = glm::vec3(0.0f, 2.0f, 16.0f);
+    gate.viewCamTarget = glm::vec3(0.0f, 1.0f, 12.0f);
     gate.horrorType = ANIM_ROTATE;
-    gate.horrorTarget = glm::vec3(0.0f, 15.0f, 0.0f);
+    gate.horrorTarget = glm::vec3(0.0f, 0.0f, 15.0f);
     cemetery.objects.push_back(gate);
 
-    // 2. Coffin (interactive: translation)
+    SceneObject gateRight = gate;
+    gateRight.name = "iron_gate_right";
+    gateRight.position = glm::vec3(2.1f, 0.0f, 12.0f);
+    gateRight.rotation = glm::vec3(-90.0f, 0.0f, 180.0f);
+    gateRight.animTarget = glm::vec3(0.0f, 0.0f, 100.0f);
+    gateRight.horrorTarget = glm::vec3(0.0f, 0.0f, -15.0f);
+    cemetery.objects.push_back(gateRight);
+
+    // 2. Coffin (base static + lid interactive: translation)
+    SceneObject coffinBase;
+    coffinBase.name = "coffin_base";
+    coffinBase.model = tryLoadModel("models/cemetery/coffin/base/source/coffin-base.obj");
+    coffinBase.position = glm::vec3(-5.0f, 0.9f, 0.0f);
+    coffinBase.scale = glm::vec3(0.06f);
+    cemetery.objects.push_back(coffinBase);
+
     SceneObject coffin;
     coffin.name = "coffin";
-    coffin.model = tryLoadModel("models/cemetery/coffin/coffin.obj");
-    coffin.position = glm::vec3(-5.0f, 0.0f, 0.0f);
+    coffin.model = tryLoadModel("models/cemetery/coffin/lid/coffin-lid.obj");
+    coffin.position = glm::vec3(-5.0f, 0.9f, 0.0f);
+    coffin.scale = glm::vec3(0.06f);
     coffin.interactive = true;
     coffin.animType = ANIM_TRANSLATE;
     coffin.animTarget = glm::vec3(1.2f, 0.0f, 0.0f);
@@ -64,14 +82,17 @@ inline void addObjectsM1(Scene& cemetery)
     // 3. Tombstone (static)
     SceneObject tombstone;
     tombstone.name = "tombstone";
-    tombstone.model = tryLoadModel("models/cemetery/tombstone/tombstone.obj");
+    tombstone.model = tryLoadModel("models/cemetery/tombstone/source/tombstones.fbx");
     tombstone.position = glm::vec3(4.0f, 0.0f, -3.0f);
+    tombstone.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
+    tombstone.scale = glm::vec3(1.5f);
     cemetery.objects.push_back(tombstone);
 
     // 4. Dead tree (static)
     SceneObject tree;
     tree.name = "dead_tree";
-    tree.model = tryLoadModel("models/cemetery/dead_tree/dead_tree.obj");
-    tree.position = glm::vec3(-8.0f, 0.0f, -6.0f);
+    tree.model = tryLoadModel("models/cemetery/dead_tree/dry_branches_medium_01_4k.fbx");
+    tree.position = glm::vec3(-8.0f, 6.0f, -6.0f);
+    tree.scale = glm::vec3(10.0f);
     cemetery.objects.push_back(tree);
 }
