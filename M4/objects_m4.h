@@ -56,7 +56,7 @@ void addObjectsM4(Scene& chapel)
     bottle.animTarget    = glm::vec3(0.45f, 1.3f, 0.45f);           // tint: purple potion -> green
     bottle.range         = 2.5f;
     bottle.maxAngle      = 35.0f;
-    bottle.viewCamPos    = bottle.position + glm::vec3(0.0f, 0.4f, 0.9f);  // close-up in front
+    bottle.viewCamPos    = bottle.position + glm::vec3(0.0f, 0.4f, -0.9f);  // close-up in front
     bottle.viewCamTarget = bottle.position + glm::vec3(0.0f, 0.28f, 0.0f); // middle of the bottle
     bottle.horrorType    = ANIM_COLOR;                                     // horror: pulses pink
     bottle.horrorTarget  = glm::vec3(1.5f, 0.6f, 1.5f);
