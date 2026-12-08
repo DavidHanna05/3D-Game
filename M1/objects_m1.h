@@ -32,8 +32,9 @@ inline void addObjectsM1(Scene& cemetery)
     // 1. Iron gate (interactive: rotation)
     SceneObject gate;
     gate.name = "iron_gate";
-    gate.model = tryLoadModel("models/cemetery/iron_gate/iron_gate.obj");
+    gate.model = tryLoadModel("models/cemetery/iron_gate/large_iron_gate_4k.fbx");
     gate.position = glm::vec3(0.0f, 0.0f, 12.0f);
+    gate.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
     gate.scale = glm::vec3(1.5f);
     gate.interactive = true;
     gate.animType = ANIM_ROTATE;
@@ -75,7 +76,7 @@ inline void addObjectsM1(Scene& cemetery)
     SceneObject tree;
     tree.name = "dead_tree";
     tree.model = tryLoadModel("models/cemetery/dead_tree/dry_branches_medium_01_4k.fbx");
-    tree.position = glm::vec3(-8.0f, 0.0f, -6.0f);
-    tree.scale = glm::vec3(1.5f);
+    tree.position = glm::vec3(-8.0f, 6.0f, -6.0f);
+    tree.scale = glm::vec3(10.0f);
     cemetery.objects.push_back(tree);
 }
