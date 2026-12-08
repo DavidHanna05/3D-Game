@@ -1,6 +1,13 @@
-# Created by Kenney (www.kenney.nl)
+newmtl wood
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.15 0.15 0.15
+Ns 24
+map_Kd coffin_wood.png
 
-newmtl colormap
-Kd 1 1 1
-map_Kd Textures/colormap.png
-
+newmtl velvet
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.05 0.05 0.05
+Ns 8
+map_Kd coffin_velvet.png
