@@ -75,6 +75,8 @@ void handleInteraction(GLFWwindow* window)
     interIndex = i;
     interScene = currentScene;
     interTimer = 0.0f;
+    horrorPausedIndex = i;                             // horror mode leaves this object alone meanwhile
+    resetObject(o);                                    // start the interaction from the initial state
     interState = INTER_FLY_TO;                         // step 1: camera flies to the object
     inInteraction = true;                              // blocks WASD and view keys meanwhile
     startCameraFlyTo(o.viewCamPos, o.viewCamTarget);   // M2's camera function
@@ -103,6 +105,7 @@ void updateInteraction()
         startCameraReturn();
         interState = INTER_IDLE;
         interIndex = -1;
+        horrorPausedIndex = -1;
         inInteraction = false;
         return;
     }
@@ -140,6 +143,7 @@ void updateInteraction()
             resetObject(o);                              // exact initial state (also stops a spin)
             interState = INTER_IDLE;
             interIndex = -1;
+            horrorPausedIndex = -1;                      // horror mode may move it again
             inInteraction = false;                       // the player can walk again
         }
     }
