@@ -51,6 +51,6 @@ void addObjectsM2(Scene& cemetery)
     fence.model    = new Model("models/cemetery/wooden_fence/wooden_fence.obj");
     fence.position = glm::vec3(0.0f, 0.0f, -12.0f);
     fence.rotation = glm::vec3(0.0f, 90.0f, 0.0f); // was -90 X, +90 X = 0
-    fence.scale    = glm::vec3(0.0335f);            // half of 0.067
+    fence.scale    = glm::vec3(0.01675f);           // quarter of 0.067
     cemetery.objects.push_back(fence);
 }
