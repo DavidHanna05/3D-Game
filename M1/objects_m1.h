@@ -158,7 +158,7 @@ inline void addObjectsM1(Scene& cemetery)
     // 3. Tombstone (static)
     SceneObject tombstone;
     tombstone.name = "tombstone";
-    tombstone.model = tryLoadModel("models/cemetery/tombstone/source/tombstones.fbx");
+    tombstone.model = tryLoadModel("models/cemetery/tombstone/tombstone.obj");
     tombstone.position = glm::vec3(4.0f, 0.0f, -3.0f);
     tombstone.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
     tombstone.scale = glm::vec3(1.5f);
