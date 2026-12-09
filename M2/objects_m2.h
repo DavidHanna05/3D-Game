@@ -48,7 +48,7 @@ void addObjectsM2(Scene& cemetery)
     // Wooden fence (static): a long section along the back of the cemetery
     SceneObject fence;
     fence.name     = "WoodenFence";
-    fence.model    = new Model("models/cemetery/wooden_fence/fence.obj");
+    fence.model    = new Model("models/cemetery/wooden_fence/wooden_fence.obj");
     fence.position = glm::vec3(0.0f, 0.0f, -12.0f);
     fence.scale    = glm::vec3(4.0f, 1.0f, 1.0f);
     cemetery.objects.push_back(fence);
