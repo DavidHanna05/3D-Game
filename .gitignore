@@ -8,3 +8,6 @@ Template/
 *.suo
 *.VC.db
 *.ipch
+
+# CMake build output
+build/
