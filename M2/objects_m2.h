@@ -50,6 +50,7 @@ void addObjectsM2(Scene& cemetery)
     fence.name     = "WoodenFence";
     fence.model    = new Model("models/cemetery/wooden_fence/wooden_fence.obj");
     fence.position = glm::vec3(0.0f, 0.0f, -12.0f);
-    fence.scale    = glm::vec3(4.0f, 1.0f, 1.0f);
+    fence.rotation = glm::vec3(-90.0f, 0.0f, 0.0f); // Z-up source -> Y-up world
+    fence.scale    = glm::vec3(0.067f);             // 120 units -> ~8 run, ~1.3 tall
     cemetery.objects.push_back(fence);
 }
