@@ -27,7 +27,8 @@ inline void addObjectsM1(Scene& cemetery)
     scenes[1].spawnPos = glm::vec3(0.0f, 0.0f, 8.0f);
     scenes[1].ground = tryLoadModel("models/ground/chapel_floor/ground.obj");
 
-    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper_multicolor.obj");
+    // Use the textured gravekeeper asset; its MTL references Textures/colormap.png.
+    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper.obj");
 
     // 1. Iron gate (interactive: rotation - left & right doors)
     SceneObject gate;
@@ -82,10 +83,9 @@ inline void addObjectsM1(Scene& cemetery)
     // 3. Tombstone (static)
     SceneObject tombstone;
     tombstone.name = "tombstone";
-    tombstone.model = tryLoadModel("models/cemetery/tombstone/source/tombstones.fbx");
+    tombstone.model = tryLoadModel("models/cemetery/tombstone/replacement/Tombstone_1.obj");
     tombstone.position = glm::vec3(4.0f, 0.0f, -3.0f);
-    tombstone.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
-    tombstone.scale = glm::vec3(1.5f);
+    tombstone.scale = glm::vec3(0.5f);
     cemetery.objects.push_back(tombstone);
 
     // 4. Dead tree (static)

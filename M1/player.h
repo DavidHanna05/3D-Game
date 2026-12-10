@@ -25,20 +25,9 @@ inline void updatePlayer(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) move += right;
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) move -= right;
 
-    static float stepTimer = 0.0f;
     if (glm::length(move) > 0.001f)
     {
         playerPos += glm::normalize(move) * speed;
-        stepTimer -= deltaTime;
-        if (stepTimer <= 0.0f)
-        {
-            playSound("sounds/footsteps.wav");
-            stepTimer = 0.45f;
-        }
-    }
-    else
-    {
-        stepTimer = 0.0f;
     }
 
     Scene& s = scenes[currentScene];
@@ -65,8 +54,9 @@ inline void drawPlayer(Shader& shader)
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, playerPos + glm::vec3(0.0f, 0.29f, 0.0f));
     model = glm::rotate(model, glm::radians(-playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
-    model = glm::rotate(model, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-    model = glm::scale(model, glm::vec3(0.015f));
+    // The textured gravekeeper OBJ is about 0.6 units tall before scaling.
+    // Scale it to roughly human height so it remains visible in third-person and fixed views.
+    model = glm::scale(model, glm::vec3(2.8f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);
