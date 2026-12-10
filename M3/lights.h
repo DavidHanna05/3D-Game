@@ -13,7 +13,7 @@
 
 // ---- where the lights are ----
 // point light 0: inside the lantern (Scene A) and on the candle stand (Scene B)
-const glm::vec3 lanternPos     = glm::vec3(-3.0f, 0.0f, 5.0f);    // M2 puts the lantern here
+const glm::vec3 lanternPos     = glm::vec3(-4.0f, 0.0f, -4.0f);   // same as lantern.position in objects_m2.h
 const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);    // M3 puts the candle stand here
 
 // point lights 1-3: the will-o-wisps float in small circles around these points
@@ -96,8 +96,12 @@ inline void applyLights(Shader& shader)
 
     // ---------- 2. point light 0: lantern or candle flame ----------
     glm::vec3 flamePos = lanternPos;
-    if (currentScene == 1) flamePos = candleStandPos;
-    flamePos.y = flamePos.y + 1.5f;                             // the flame is above the base
+    flamePos.y = flamePos.y + 0.6f;                             // just above the lantern (model is about 0.4 tall)
+    if (currentScene == 1)
+    {
+        flamePos = candleStandPos;
+        flamePos.y = flamePos.y + 1.5f;                         // at the candle flames (stand is about 1.6 tall)
+    }
     glm::vec3 flameColor = glm::vec3(1.0f, 0.7f, 0.3f);         // warm orange
     if (horrorOn) flameColor = flameColor * (rand() % 100 / 100.0f);   // horror: flame flickers
     setPointLight(shader, 0, flamePos, flameColor);

@@ -1,0 +1,54 @@
+newmtl coat_dark_charcoal
+Kd 0.160 0.170 0.200
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl trousers_olive_brown
+Kd 0.280 0.250 0.180
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl boots_leather
+Kd 0.220 0.130 0.080
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl belt_and_hat_brown
+Kd 0.350 0.200 0.100
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl scarf_burgundy
+Kd 0.480 0.120 0.140
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl skin
+Kd 0.850 0.680 0.560
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl metal_steel
+Kd 0.550 0.580 0.620
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl wood_handle
+Kd 0.450 0.280 0.140
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+
+newmtl lantern_glow
+Kd 0.950 0.780 0.250
+Ka 0.100 0.100 0.100
+Ks 0.200 0.200 0.200
+Ns 32.0
+

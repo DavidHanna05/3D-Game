@@ -43,7 +43,7 @@ void addObjectsM4(Scene& chapel)
     lid.viewCamPos    = sarcPos + glm::vec3(2.5f, 2.0f, 2.5f); // camera above and to the side
     lid.viewCamTarget = sarcPos + glm::vec3(0.0f, 0.8f, 0.0f); // looks at the top of the base
     lid.horrorType    = ANIM_TRANSLATE;                        // horror: lid rattles by itself
-    lid.horrorTarget  = glm::vec3(0.0f, 0.03f, 0.05f);
+    lid.horrorTarget  = glm::vec3(0.0f, 0.06f, 0.12f);
     chapel.objects.push_back(lid);
 
     // ---- potion bottle (interactive): sits on the pew seat, the potion turns green

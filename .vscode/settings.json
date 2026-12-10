@@ -1,3 +1,28 @@
 {
-    "cmake.sourceDirectory": "D:/GUC/Semester 7/DMET502 Computer Graphics/Project 2/3D-Game"
+    // Play button (Code Runner) on any C/C++ file: build the whole solution and run the game.
+    "code-runner.executorMap": {
+        "cpp": "\"$workspaceRoot\\run.bat\"",
+        "c": "\"$workspaceRoot\\run.bat\""
+    },
+    "code-runner.executorMapByFileExtension": {
+        ".h": "\"$workspaceRoot\\run.bat\"",
+        ".hpp": "\"$workspaceRoot\\run.bat\""
+    },
+    // any other open file (settings.json, shaders, README...) also builds and runs the game
+    "code-runner.executorMapByGlob": {
+        "*": "\"$workspaceRoot\\run.bat\"",
+        "*.*": "\"$workspaceRoot\\run.bat\""
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.saveAllFilesBeforeRun": true,
+    "terminal.integrated.defaultProfile.windows": "Command Prompt",
+
+    // hide the C/C++ extension's own play button: it compiles only the open file and fails on this project
+    "C_Cpp.debugShortcut": false,
+
+    // The project is built with Template.sln, not CMake/Makefile; stop those extensions hijacking the buttons.
+    "cmake.configureOnOpen": false,
+    "cmake.automaticReconfigure": false,
+    "cmake.options.statusBarVisibility": "hidden",
+    "makefile.configureOnOpen": false
 }
