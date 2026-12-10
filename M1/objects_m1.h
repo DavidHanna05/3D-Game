@@ -130,27 +130,32 @@ inline void addObjectsM1(Scene& cemetery)
     gateRight.horrorTarget = glm::vec3(0.0f, 0.0f, -15.0f);
     cemetery.objects.push_back(gateRight);
 
-    // 2. Coffin: standing wooden coffin = body (static) + lid (interactive: rotation, opens like a door)
-    glm::vec3 coffinPos = glm::vec3(-5.0f, 0.0f, 0.0f);    // front faces +z (towards the spawn point)
+    // 2. Coffin: separate grounded body + interactive lid, placed in front of the tombstone.
+    // The 90-degree X rotation lays the coffin flat with its broad face upward.
+    // Place it clearly in front of the tombstone, with visible space between them.
+    glm::vec3 coffinPos = glm::vec3(1.0f, 0.55f, 0.5f);
 
     SceneObject coffin;
     coffin.name = "coffin";
     coffin.model = tryLoadModel("models/cemetery/coffin/coffin.obj");
     coffin.position = coffinPos;
+    coffin.rotation = glm::vec3(90.0f, 0.0f, 0.0f);
     cemetery.objects.push_back(coffin);
 
     // the lid's origin is on its hinge, so it is placed at the hinge point and rotating it around y opens it
     SceneObject coffinLid;
     coffinLid.name = "coffin lid";
     coffinLid.model = tryLoadModel("models/cemetery/coffin/coffin_lid.obj");
-    coffinLid.position = coffinPos + glm::vec3(-0.35f, 0.0f, 0.453f); // hinge point (left front edge)
+    // The lid uses the same base position so it sits on the grounded coffin before E is pressed.
+    coffinLid.position = coffinPos;
+    coffinLid.rotation = glm::vec3(90.0f, 0.0f, 0.0f);
     coffinLid.interactive = true;
     coffinLid.animType = ANIM_ROTATE;
     coffinLid.animTarget = glm::vec3(0.0f, -110.0f, 0.0f);            // swings open 110 degrees
     coffinLid.range = 3.0f;
     coffinLid.maxAngle = 35.0f;
-    coffinLid.viewCamPos = coffinPos + glm::vec3(0.8f, 1.2f, 2.8f);   // in front, slightly to the right
-    coffinLid.viewCamTarget = coffinPos + glm::vec3(0.0f, 1.0f, 0.2f); // middle of the coffin
+    coffinLid.viewCamPos = coffinPos + glm::vec3(2.5f, 2.0f, 2.8f);   // in front, slightly to the right
+    coffinLid.viewCamTarget = coffinPos + glm::vec3(0.0f, 0.4f, 0.2f); // middle of the grounded coffin
     coffinLid.horrorType = ANIM_TRANSLATE;                            // horror: lid knocks up and down
     coffinLid.horrorTarget = glm::vec3(0.0f, 0.06f, 0.0f);
     cemetery.objects.push_back(coffinLid);
