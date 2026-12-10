@@ -90,6 +90,7 @@ static void applyAnimation(SceneObject& o, float t)
     if (o.animType == ANIM_ROTATE)    o.animRotation = o.animTarget * t;                         // turn
     if (o.animType == ANIM_SCALE)     o.animScale    = glm::mix(1.0f, o.animTargetScale, t);     // grow / shrink
     if (o.animType == ANIM_COLOR)     o.tint         = glm::mix(glm::vec3(1.0f), o.animTarget, t); // recolor
+    if (o.animGlow != glm::vec3(1.0f)) o.tint        = glm::mix(glm::vec3(1.0f), o.animGlow, t);   // extra glow on top of the motion
     // ANIM_SPIN is continuous, so it is handled in updateInteraction with deltaTime
 }
 
