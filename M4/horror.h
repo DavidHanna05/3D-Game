@@ -7,6 +7,7 @@
 
 #include "globals.h"
 #include "scene.h"
+#include "audio.h"
 
 // index of the object being interacted with (set by interaction.h), so horror does not move it; -1 = none
 static int horrorPausedIndex = -1;
@@ -24,6 +25,7 @@ void handleHorrorKey(GLFWwindow* window)
     if (!pressed) return;
 
     horrorOn = !horrorOn;                                     // switch on <-> off
+    if (horrorOn) playSfx("scream");                          // bonus: scream when horror starts
 
     if (!horrorOn)                                            // turned off: put objects back to normal
     {

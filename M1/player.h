@@ -25,21 +25,12 @@ inline void updatePlayer(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) move += right;
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) move -= right;
 
-    static float stepTimer = 0.0f;
-    if (glm::length(move) > 0.001f)
+    bool walking = glm::length(move) > 0.001f;
+    if (walking)
     {
         playerPos += glm::normalize(move) * speed;
-        stepTimer -= deltaTime;
-        if (stepTimer <= 0.0f)
-        {
-            playSound("sounds/footsteps.wav");
-            stepTimer = 0.45f;
-        }
     }
-    else
-    {
-        stepTimer = 0.0f;
-    }
+    setFootsteps(walking);                                  // bonus: footsteps while moving
 
     Scene& s = scenes[currentScene];
     bool hitBoundary = false;
@@ -64,9 +55,12 @@ inline void drawPlayer(Shader& shader)
 
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, playerPos + glm::vec3(0.0f, 0.29f, 0.0f));
-    model = glm::rotate(model, glm::radians(-playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
-    model = glm::rotate(model, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-    model = glm::scale(model, glm::vec3(0.015f));
+    // The gravekeeper asset faces the opposite direction from the game forward vector.
+    // Add 180 degrees so third-person views show the character's back from behind.
+    model = glm::rotate(model, glm::radians(180.0f - playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
+    // The textured gravekeeper OBJ is about 0.6 units tall before scaling.
+    // Scale it to roughly human height so it remains visible in third-person and fixed views.
+    model = glm::scale(model, glm::vec3(2.2f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);
@@ -90,6 +84,7 @@ inline void handleSceneSwitch(GLFWwindow* window)
     if (target != -1 && target != currentScene)
     {
         currentScene = target;
+        playSfx("scene");                                   // bonus: scene switch sound
         playerPos = scenes[currentScene].spawnPos;
         playerYaw = 0.0f;
         lookPitch = 0.0f;

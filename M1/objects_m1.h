@@ -90,9 +90,9 @@ inline void syncGateDoors()
 inline void addObjectsM1(Scene& cemetery)
 {
     cemetery.name = "Cemetery Grounds";
-    cemetery.minXZ = glm::vec2(-15.0f, -15.0f);
-    cemetery.maxXZ = glm::vec2(15.0f, 15.0f);
-    cemetery.spawnPos = glm::vec3(0.0f, 0.0f, 10.0f);
+    cemetery.minXZ = glm::vec2(-9.0f, -9.0f);     // smaller area (was 30 x 30) so the objects fill it
+    cemetery.maxXZ = glm::vec2(9.0f, 9.0f);
+    cemetery.spawnPos = glm::vec3(0.0f, 0.0f, 7.0f);
     cemetery.ground = tryLoadModel("models/ground/cemetery_ground/ground.obj");
 
     scenes[1].name = "Chapel Ruins";
@@ -101,14 +101,14 @@ inline void addObjectsM1(Scene& cemetery)
     scenes[1].spawnPos = glm::vec3(0.0f, 0.0f, 8.0f);
     scenes[1].ground = tryLoadModel("models/ground/chapel_floor/ground.obj");
 
-    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper_multicolor.obj");
-    addColorTextures(playerModel, "models/player/gravekeeper/gravekeeper_multicolor.obj"); // model has colors, no texture image
+    // Use the textured gravekeeper asset; its MTL references Textures/colormap.png.
+    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper.obj");
 
     // 1. Iron gate (interactive: rotation - left & right doors)
     SceneObject gate;
     gate.name = "iron_gate";
     gate.model = tryLoadModel("models/cemetery/iron_gate/gate.obj");
-    gate.position = glm::vec3(-2.1f, 0.0f, 12.0f);
+    gate.position = glm::vec3(-2.1f, 0.0f, 8.5f);   // entrance at the front edge
     gate.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
     gate.scale = glm::vec3(0.002f);
     gate.interactive = true;
@@ -116,41 +116,49 @@ inline void addObjectsM1(Scene& cemetery)
     gate.animTarget = glm::vec3(0.0f, 0.0f, -100.0f);
     gate.range = 4.5f;      // measured to the hinge post, not the middle of the gate
     gate.maxAngle = 60.0f;  // wide, so facing the middle of the gate still counts
-    gate.viewCamPos = glm::vec3(0.0f, 2.0f, 16.0f);
-    gate.viewCamTarget = glm::vec3(0.0f, 1.0f, 12.0f);
+    gate.viewCamPos = glm::vec3(0.0f, 2.0f, 12.5f);
+    gate.viewCamTarget = glm::vec3(0.0f, 1.0f, 8.5f);
     gate.horrorType = ANIM_ROTATE;
     gate.horrorTarget = glm::vec3(0.0f, 0.0f, 15.0f);
     cemetery.objects.push_back(gate);
 
     SceneObject gateRight = gate;
     gateRight.name = "iron_gate_right";
-    gateRight.position = glm::vec3(2.1f, 0.0f, 12.0f);
+    gateRight.position = glm::vec3(2.1f, 0.0f, 8.5f);
     gateRight.rotation = glm::vec3(-90.0f, 0.0f, 180.0f);
     gateRight.animTarget = glm::vec3(0.0f, 0.0f, 100.0f);
     gateRight.horrorTarget = glm::vec3(0.0f, 0.0f, -15.0f);
     cemetery.objects.push_back(gateRight);
 
-    // 2. Coffin: standing wooden coffin = body (static) + lid (interactive: rotation, opens like a door)
-    glm::vec3 coffinPos = glm::vec3(-5.0f, 0.0f, 0.0f);    // front faces +z (towards the spawn point)
+    // 2. Coffin: lies on the ground in front of the tombstone, head towards the stone, feet towards +z.
+    // rotation.x = -90 lays the standing model on its back, so the lid side faces up.
+    // The tombstone model is off-centre: its visible centre is at about (-1.6, 0, -3).
+    const float coffinScale = 1.3f;                         // model is 1.95 long, so about 2.5 long
+    glm::vec3 coffinPos = glm::vec3(-1.6f, 0.0f, 0.1f);     // the coffin's foot end; it extends 1.95 * scale towards -z
 
     SceneObject coffin;
     coffin.name = "coffin";
     coffin.model = tryLoadModel("models/cemetery/coffin/coffin.obj");
     coffin.position = coffinPos;
+    coffin.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
+    coffin.scale = glm::vec3(coffinScale);
     cemetery.objects.push_back(coffin);
 
-    // the lid's origin is on its hinge, so it is placed at the hinge point and rotating it around y opens it
+    // the lid's origin is on its hinge; lying down, the hinge moves to (-0.35, 0.453, 0) from the coffin's position.
+    // animRotation.y turns it around the hinge before the -90 x rotation lays it down, so it opens upwards.
     SceneObject coffinLid;
     coffinLid.name = "coffin lid";
     coffinLid.model = tryLoadModel("models/cemetery/coffin/coffin_lid.obj");
-    coffinLid.position = coffinPos + glm::vec3(-0.35f, 0.0f, 0.453f); // hinge point (left front edge)
+    coffinLid.position = coffinPos + glm::vec3(-0.35f, 0.453f, 0.0f) * coffinScale; // hinge point (left edge), scaled too
+    coffinLid.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
+    coffinLid.scale = glm::vec3(coffinScale);
     coffinLid.interactive = true;
     coffinLid.animType = ANIM_ROTATE;
-    coffinLid.animTarget = glm::vec3(0.0f, -110.0f, 0.0f);            // swings open 110 degrees
+    coffinLid.animTarget = glm::vec3(0.0f, -110.0f, 0.0f);            // swings open 110 degrees, upwards
     coffinLid.range = 3.0f;
     coffinLid.maxAngle = 35.0f;
-    coffinLid.viewCamPos = coffinPos + glm::vec3(0.8f, 1.2f, 2.8f);   // in front, slightly to the right
-    coffinLid.viewCamTarget = coffinPos + glm::vec3(0.0f, 1.0f, 0.2f); // middle of the coffin
+    coffinLid.viewCamPos = coffinPos + glm::vec3(2.2f, 2.7f, 1.2f);    // above the feet, to the right
+    coffinLid.viewCamTarget = coffinPos + glm::vec3(0.0f, 0.5f, -1.3f); // middle of the coffin
     coffinLid.horrorType = ANIM_TRANSLATE;                            // horror: lid knocks up and down
     coffinLid.horrorTarget = glm::vec3(0.0f, 0.06f, 0.0f);
     cemetery.objects.push_back(coffinLid);
@@ -158,17 +166,16 @@ inline void addObjectsM1(Scene& cemetery)
     // 3. Tombstone (static)
     SceneObject tombstone;
     tombstone.name = "tombstone";
-    tombstone.model = tryLoadModel("models/cemetery/tombstone/tombstone.obj");
+    tombstone.model = tryLoadModel("models/cemetery/tombstone/replacement/Tombstone_1.obj");
     tombstone.position = glm::vec3(4.0f, 0.0f, -3.0f);
-    tombstone.rotation = glm::vec3(-90.0f, 0.0f, 0.0f);
-    tombstone.scale = glm::vec3(1.5f);
+    tombstone.scale = glm::vec3(0.5f);
     cemetery.objects.push_back(tombstone);
 
     // 4. Dead tree (static)
     SceneObject tree;
     tree.name = "dead_tree";
     tree.model = tryLoadModel("models/cemetery/dead_tree/dry_branches_medium_01_4k.fbx");
-    tree.position = glm::vec3(-8.0f, 6.0f, -6.0f);
+    tree.position = glm::vec3(-6.5f, 6.0f, -6.0f);
     tree.scale = glm::vec3(10.0f);
     cemetery.objects.push_back(tree);
 }

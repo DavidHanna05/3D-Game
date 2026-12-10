@@ -8,6 +8,7 @@
 #include "globals.h"
 #include "scene.h"
 #include "horror.h"
+#include "audio.h"
 
 // ---- view state ----
 static int activeBtn = 3;                        // highlighted button: 0 Top, 1 Front, 2 Side, 3 Perspective
@@ -24,6 +25,7 @@ const float FLY_TIME = 1.0f;                     // seconds for one fly (spec: a
 // sets camMode from a button index: 0 Top, 1 Front, 2 Side, 3 Perspective (toggle FP/TP)
 static void setViewMode(int b)
 {
+    playSfx("shutter");                          // bonus: camera shutter on every view change
     if (b == 0)      camMode = CAM_TOP;
     else if (b == 1) camMode = CAM_FRONT;
     else if (b == 2) camMode = CAM_SIDE;
@@ -59,7 +61,10 @@ static void getNormalCameraPose(glm::vec3& pos, glm::vec3& target)
         glm::vec2 center((sc.minXZ.x + sc.maxXZ.x) * 0.5f, (sc.minXZ.y + sc.maxXZ.y) * 0.5f);
         float span = glm::max(sc.maxXZ.x - sc.minXZ.x, sc.maxXZ.y - sc.minXZ.y);
         if (camMode == CAM_TOP) {
-            pos    = glm::vec3(center.x, span * 1.2f, center.y + 0.01f); // small offset keeps Right valid
+            // height so the whole scene fits the screen: half the scene / tan(half the field of view),
+            // plus 30% margin for tall objects (they are closer to the camera, so they look bigger)
+            float height = (span * 0.5f) / tan(glm::radians(camera.Zoom * 0.5f)) * 1.3f;
+            pos    = glm::vec3(center.x, height, center.y + 0.01f);      // small offset keeps Right valid
             target = glm::vec3(center.x, 0.0f, center.y);
         }
         else if (camMode == CAM_FRONT) {

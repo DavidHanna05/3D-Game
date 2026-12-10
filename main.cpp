@@ -94,6 +94,7 @@ int main()
 
     playerPos = scenes[0].spawnPos;
     initButtons();
+    initAudio();                     // bonus: opens all sounds and starts the background music
 
     float lastFrame = 0.0f;
 
@@ -114,6 +115,7 @@ int main()
         handleLightKeys(window);
         handleInteraction(window);
         if (!inInteraction) updatePlayer(window);
+        else                setFootsteps(false);      // player is frozen during an interaction
         updateInteraction();
         syncGateDoors();      // both gate doors open together
         updateCamera();
@@ -137,6 +139,7 @@ int main()
         glfwPollEvents();
     }
 
+    closeAudio();
     glfwTerminate();
     return 0;
 }
