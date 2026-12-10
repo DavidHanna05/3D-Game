@@ -28,6 +28,7 @@ struct SceneObject {
     AnimType  animType    = ANIM_NONE;
     glm::vec3 animTarget  = glm::vec3(0.0f); // offset / rotation degrees / spin axis / color
     float     animTargetScale = 1.0f;        // for ANIM_SCALE
+    glm::vec3 animGlow    = glm::vec3(1.0f); // optional tint faded in alongside any animType (1,1,1 = off)
     float     range       = 3.0f;            // max distance to interact
     float     maxAngle    = 35.0f;           // max degrees between player facing and object
     glm::vec3 viewCamPos    = glm::vec3(0.0f); // camera position during the interaction

@@ -5,14 +5,16 @@
 // adds the lantern, scarecrow, angel statue and wooden fence to the cemetery
 void addObjectsM2(Scene& cemetery)
 {
-    // Lantern (interactive): glow color changes to ghostly green. Sits where M3 puts point light 0.
+    // Lantern (interactive): floats up and glows warm yellow. Sits where M3 puts point light 0.
     SceneObject lantern;
     lantern.name          = "Lantern";
-    lantern.model         = new Model("models/cemetery/lantern/lantern-glass.obj");
+    lantern.model         = new Model("models/cemetery/lantern/lantern.obj"); // "Lantern" by Skrisilence, CC-BY-4.0 (Sketchfab)
     lantern.position      = glm::vec3(-4.0f, 0.0f, -4.0f); // TODO: sync with M3's point light 0 at the merge
+    lantern.scale         = glm::vec3(0.5f);               // model is 2 units tall -> 1.0
     lantern.interactive   = true;
-    lantern.animType      = ANIM_COLOR;
-    lantern.animTarget    = glm::vec3(0.4f, 1.0f, 0.5f);   // ghostly green
+    lantern.animType      = ANIM_TRANSLATE;
+    lantern.animTarget    = glm::vec3(0.0f, 0.5f, 0.0f);   // floats 0.5 up
+    lantern.animGlow      = glm::vec3(2.2f, 1.8f, 0.5f);   // glows yellow (above 1 = brighter than lit)
     lantern.range         = 3.0f;
     lantern.maxAngle      = 35.0f;
     lantern.viewCamPos    = lantern.position + glm::vec3(0.0f, 1.6f, 2.0f);

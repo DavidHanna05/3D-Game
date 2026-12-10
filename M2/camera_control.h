@@ -51,8 +51,8 @@ static void getNormalCameraPose(glm::vec3& pos, glm::vec3& target)
     }
     else if (camMode == CAM_THIRD_PERSON) {
         glm::vec3 back(-sin(yawRad), 0.0f, cos(yawRad));                // behind the player
-        pos    = playerPos + back * 3.0f + glm::vec3(0.0f, 2.5f, 0.0f); // above the shoulder
-        target = playerPos + glm::vec3(0.0f, 1.4f, 0.0f);               // the player's head
+        pos    = playerPos + back * 3.0f + glm::vec3(0.0f, 4.0f, 0.0f); // high above the shoulder
+        target = playerPos + glm::vec3(0.0f, 2.2f, 0.0f);               // just above the player's head
     }
     else {
         // fixed views frame the WHOLE scene (positions from the scene boundaries)
