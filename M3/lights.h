@@ -13,7 +13,7 @@
 
 // ---- where the lights are ----
 // point light 0: inside the lantern (Scene A) and on the candle stand (Scene B)
-const glm::vec3 lanternPos     = glm::vec3(-4.0f, 0.0f, -4.0f);   // same as lantern.position in objects_m2.h
+const glm::vec3 lanternPos     = glm::vec3(-0.4f, 0.0f, 1.2f);    // same as lantern.position in objects_m2.h
 const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);    // M3 puts the candle stand here
 
 // point lights 1-3: the will-o-wisps float in small circles around these points
@@ -21,7 +21,7 @@ const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);    // M3 puts the
 const glm::vec3 wispCenters[3] = {
     glm::vec3( 6.0f, 2.5f,  2.0f),
     glm::vec3(-2.0f, 2.5f,  2.0f),
-    glm::vec3(-4.0f, 2.5f, -9.0f)
+    glm::vec3(-4.0f, 2.5f, -7.0f)
 };
 const float wispStrength = 0.5f;    // wisps are soft glows, weaker than the candle
 

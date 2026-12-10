@@ -25,10 +25,12 @@ inline void updatePlayer(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) move += right;
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) move -= right;
 
-    if (glm::length(move) > 0.001f)
+    bool walking = glm::length(move) > 0.001f;
+    if (walking)
     {
         playerPos += glm::normalize(move) * speed;
     }
+    setFootsteps(walking);                                  // bonus: footsteps while moving
 
     Scene& s = scenes[currentScene];
     bool hitBoundary = false;
@@ -82,6 +84,7 @@ inline void handleSceneSwitch(GLFWwindow* window)
     if (target != -1 && target != currentScene)
     {
         currentScene = target;
+        playSfx("scene");                                   // bonus: scene switch sound
         playerPos = scenes[currentScene].spawnPos;
         playerYaw = 0.0f;
         lookPitch = 0.0f;

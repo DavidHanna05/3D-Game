@@ -123,7 +123,6 @@ void handleButtonClick(double x, double y, int w, int h)
         {
             activeBtn = i;
             setViewMode(i);
-            // playSound("sounds/view.wav"); // bonus click sound (M1's audio.h)
             break;
         }
     }

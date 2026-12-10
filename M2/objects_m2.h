@@ -9,7 +9,7 @@ void addObjectsM2(Scene& cemetery)
     SceneObject lantern;
     lantern.name          = "Lantern";
     lantern.model         = new Model("models/cemetery/lantern/lantern.obj"); // "Lantern" by Skrisilence, CC-BY-4.0 (Sketchfab)
-    lantern.position      = glm::vec3(-4.0f, 0.0f, -4.0f); // TODO: sync with M3's point light 0 at the merge
+    lantern.position      = glm::vec3(-0.4f, 0.0f, 1.2f);  // in front of the coffin's foot end (same as lanternPos in M3/lights.h)
     lantern.scale         = glm::vec3(0.5f);               // model is 2 units tall -> 1.0
     lantern.interactive   = true;
     lantern.animType      = ANIM_TRANSLATE;
@@ -27,7 +27,7 @@ void addObjectsM2(Scene& cemetery)
     SceneObject scarecrow;
     scarecrow.name          = "Scarecrow";
     scarecrow.model         = new Model("models/cemetery/scarecrow/scarecrow.obj");
-    scarecrow.position      = glm::vec3(6.0f, 0.0f, -6.0f);
+    scarecrow.position      = glm::vec3(0.0f, 0.0f, -3.0f);  // right of the tombstone
     scarecrow.interactive   = true;
     scarecrow.animType      = ANIM_SPIN;
     scarecrow.animTarget    = glm::vec3(0.0f, 1.0f, 0.0f); // spin axis = y
@@ -43,7 +43,7 @@ void addObjectsM2(Scene& cemetery)
     SceneObject angel;
     angel.name     = "AngelStatue";
     angel.model    = new Model("models/cemetery/angel_statue/angel_statue.obj");
-    angel.position = glm::vec3(-8.0f, 1.0f, 4.0f);
+    angel.position = glm::vec3(-3.6f, 1.0f, -1.5f);  // left of the tombstone (model is off-centre, so its visible centre is about (-4.6, -3))
     angel.rotation = glm::vec3(0.0f, 45.0f, 0.0f);
     cemetery.objects.push_back(angel);
 
@@ -51,7 +51,7 @@ void addObjectsM2(Scene& cemetery)
     SceneObject fence;
     fence.name     = "WoodenFence";
     fence.model    = new Model("models/cemetery/wooden_fence/wooden_fence.obj");
-    fence.position = glm::vec3(0.0f, 0.0f, -12.0f);
+    fence.position = glm::vec3(0.0f, 0.0f, -8.5f);  // back edge of the cemetery
     fence.rotation = glm::vec3(0.0f, 90.0f, 0.0f); // was -90 X, +90 X = 0
     fence.scale    = glm::vec3(0.01675f);           // quarter of 0.067
     cemetery.objects.push_back(fence);
