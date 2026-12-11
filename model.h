@@ -9,7 +9,7 @@
 #include <assimp/postprocess.h>
 
 // stb_image.h is a single-header image loader. It must have its
-// implementation compiled exactly ONCE in the whole project — this file is
+// implementation compiled exactly ONCE in the whole project ï¿½ this file is
 // where that happens via STB_IMAGE_IMPLEMENTATION. If you #include
 // <stb_image.h> anywhere else, do NOT define STB_IMAGE_IMPLEMENTATION again,
 // or you'll get "LNK2005: already defined" linker errors.
@@ -23,8 +23,31 @@
 #include <vector>
 #include <iostream>
 #include <cstring>
+#include <cstdlib>
 
 unsigned int TextureFromFile(const char* path, const std::string& directory);
+
+inline unsigned int TextureFromMemory(const aiTexture* embedded)
+{
+    unsigned int textureID;
+    glGenTextures(1, &textureID);
+    int width, height, nrComponents;
+    const unsigned char* bytes = reinterpret_cast<const unsigned char*>(embedded->pcData);
+    int size = embedded->mHeight == 0 ? static_cast<int>(embedded->mWidth)
+                                      : static_cast<int>(embedded->mWidth * embedded->mHeight * sizeof(aiTexel));
+    unsigned char* data = stbi_load_from_memory(bytes, size, &width, &height, &nrComponents, 0);
+    if (!data) { std::cerr << "Embedded texture failed to load" << std::endl; return textureID; }
+    GLenum format = nrComponents == 4 ? GL_RGBA : (nrComponents == 1 ? GL_RED : GL_RGB);
+    glBindTexture(GL_TEXTURE_2D, textureID);
+    glTexImage2D(GL_TEXTURE_2D, 0, format, width, height, 0, format, GL_UNSIGNED_BYTE, data);
+    glGenerateMipmap(GL_TEXTURE_2D);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    stbi_image_free(data);
+    return textureID;
+}
 
 // Model: runs Assimp on a file (.obj, .fbx, .gltf, .dae, ...), walks the scene's node tree, and turns every piece of geometry it finds into a Mesh.
 class Model {
@@ -119,16 +142,18 @@ private:
         if (mesh->mMaterialIndex >= 0)
         {
             aiMaterial* material = scene->mMaterials[mesh->mMaterialIndex];
-            auto diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse");
+            auto diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, "texture_diffuse", scene);
             textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end());
-            auto specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular");
+            auto baseColorMaps = loadMaterialTextures(material, aiTextureType_BASE_COLOR, "texture_diffuse", scene);
+            textures.insert(textures.end(), baseColorMaps.begin(), baseColorMaps.end());
+            auto specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, "texture_specular", scene);
             textures.insert(textures.end(), specularMaps.begin(), specularMaps.end());
         }
 
         return Mesh(vertices, indices, textures);
     }
 
-    std::vector<Texture> loadMaterialTextures(aiMaterial* mat, aiTextureType type, const std::string& typeName)
+    std::vector<Texture> loadMaterialTextures(aiMaterial* mat, aiTextureType type, const std::string& typeName, const aiScene* scene)
     {
         std::vector<Texture> textures;
         for (unsigned int i = 0; i < mat->GetTextureCount(type); i++)
@@ -149,7 +174,10 @@ private:
             if (!alreadyLoaded)
             {
                 Texture texture;
-                texture.id = TextureFromFile(str.C_Str(), directory);
+                if (str.length > 1 && str.C_Str()[0] == '*')
+                    texture.id = TextureFromMemory(scene->mTextures[std::atoi(str.C_Str() + 1)]);
+                else
+                    texture.id = TextureFromFile(str.C_Str(), directory);
                 texture.type = typeName;
                 texture.path = str.C_Str();
                 textures.push_back(texture);

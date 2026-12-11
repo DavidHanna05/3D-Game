@@ -101,8 +101,8 @@ inline void addObjectsM1(Scene& cemetery)
     scenes[1].spawnPos = glm::vec3(0.0f, 0.0f, 8.0f);
     scenes[1].ground = tryLoadModel("models/ground/chapel_floor/ground.obj");
 
-    // Use the textured gravekeeper asset; its MTL references Textures/colormap.png.
-    playerModel = tryLoadModel("models/player/gravekeeper/gravekeeper.obj");
+    // Player: supplied textured gravedigger GLB.
+    playerModel = tryLoadModel("models/player/gravedigger/gravedigger.glb");
 
     // 1. Iron gate (interactive: rotation - left & right doors)
     SceneObject gate;

@@ -54,13 +54,13 @@ inline void drawPlayer(Shader& shader)
     if (camMode == CAM_FIRST_PERSON || playerModel == nullptr) return;
 
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::translate(model, playerPos + glm::vec3(0.0f, 0.29f, 0.0f));
+    model = glm::translate(model, playerPos);
     // The gravekeeper asset faces the opposite direction from the game forward vector.
     // Add 180 degrees so third-person views show the character's back from behind.
     model = glm::rotate(model, glm::radians(180.0f - playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
-    // The textured gravekeeper OBJ is about 0.6 units tall before scaling.
-    // Scale it to roughly human height so it remains visible in third-person and fixed views.
-    model = glm::scale(model, glm::vec3(2.2f));
+    // The supplied gravedigger GLB is authored at roughly human scale.
+    // Keep a small correction factor so it fits the project's world units.
+    model = glm::scale(model, glm::vec3(0.65f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);
