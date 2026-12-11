@@ -1,0 +1,20 @@
+newmtl leather
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.15 0.15 0.15
+Ns 16
+map_Kd book_leather.png
+
+newmtl pages
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.02 0.02 0.02
+Ns 4
+map_Kd book_pages.png
+
+newmtl brass
+Ka 1.0 1.0 1.0
+Kd 1.0 1.0 1.0
+Ks 0.6 0.6 0.6
+Ns 64
+map_Kd book_brass.png

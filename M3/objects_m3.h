@@ -7,14 +7,16 @@ void addObjectsM3(Scene& chapel)
 {
     // 1. Church bell (interactive: rotation) + its wooden beam
     // both files share the same origin: the point where the chains meet the beam
-    glm::vec3 bellHangPos = glm::vec3(-7.0f, 3.1f, -4.0f);   // swing point, high enough for the bell to clear the floor
+    // the beam's right end rests on top of M4's stone pillar at (-6, 0, -6), whose top is 2.9 high:
+    // with scale 0.55 the beam's right end is 1.65 to the right of, 0.19 above and 0.25 behind the hang point
+    glm::vec3 bellHangPos = glm::vec3(-7.65f, 2.71f, -5.75f); // swing point; the bell still clears the floor (about 0.25)
 
     SceneObject bell;
     bell.name = "church_bell";
     bell.model = tryLoadModel("models/chapel/church_bell/church_bell.obj");
     bell.position = bellHangPos;
     bell.rotation = glm::vec3(0.0f, -45.0f, 0.0f);    // turns the beam so it runs along x
-    bell.scale = glm::vec3(0.6f);                     // bell hangs about 2.7 below the beam
+    bell.scale = glm::vec3(0.55f);                    // bell hangs about 2.45 below the beam
     bell.interactive = true;
     bell.animType = ANIM_ROTATE;
     bell.animTarget = glm::vec3(25.0f, 0.0f, 0.0f);   // swings around the beam (x axis)

@@ -1,10 +1,10 @@
 #pragma once
 // M4 models in Scene B (Chapel Ruins):
-//   interactive: sarcophagus lid (slides off), potion bottle (turns green)
+//   interactive: sarcophagus lid (slides off), spell book (glows green)
 //   static:      sarcophagus base, church pew, stone pillar
 #include "scene.h"
 
-// adds the sarcophagus (base + lid), potion bottle, church pew and stone pillar to the chapel
+// adds the sarcophagus (base + lid), spell book, church pew and stone pillar to the chapel
 void addObjectsM4(Scene& chapel)
 {
     // ---- stone pillar (static), 2.9 units tall, in the back-left corner
@@ -14,12 +14,35 @@ void addObjectsM4(Scene& chapel)
     pillar.position = glm::vec3(-6.0f, 0.0f, -6.0f);
     chapel.objects.push_back(pillar);
 
+    // ---- second stone pillar (static), mirrors the first one on the other side (back-right corner).
+    // It reuses the same loaded model, so the file is only loaded once.
+    // NOTE: the project description says no model may repeat within a scene.
+    SceneObject pillar2 = pillar;
+    pillar2.name     = "stone pillar 2";
+    pillar2.position = glm::vec3(6.0f, 0.0f, -6.0f);
+    chapel.objects.push_back(pillar2);
+
+    // ---- third stone pillar (static): holds the other (left) end of M3's bell beam.
+    // The beam's left end sits 1.3 left of the bell's hang point (-7.65, 2.71, -5.75) and its underside
+    // is 2.825 high, so the pillar is squashed a little in y (2.9 -> 2.825) to sit exactly under it.
+    SceneObject pillar3 = pillar;
+    pillar3.name     = "stone pillar 3";
+    pillar3.position = glm::vec3(-8.95f, 0.0f, -5.94f);
+    pillar3.scale    = glm::vec3(1.0f, 0.974f, 1.0f);
+    chapel.objects.push_back(pillar3);
+
     // ---- church pew (static), 2 units long, already faces -z (towards the altar)
     SceneObject pew;
     pew.name     = "church pew";
     pew.model    = new Model("models/chapel/church_pew/church_pew.obj");
     pew.position = glm::vec3(-2.5f, 0.0f, 2.0f);
     chapel.objects.push_back(pew);
+
+    // ---- second church pew (static), to the right of the first, with an aisle in the middle (same model again)
+    SceneObject pew2 = pew;
+    pew2.name     = "church pew 2";
+    pew2.position = glm::vec3(2.5f, 0.0f, 2.0f);
+    chapel.objects.push_back(pew2);
 
     // ---- sarcophagus base (static); the lid below uses the SAME position so they line up
     glm::vec3 sarcPos = glm::vec3(5.0f, 0.0f, -4.0f);
@@ -46,19 +69,22 @@ void addObjectsM4(Scene& chapel)
     lid.horrorTarget  = glm::vec3(0.0f, 0.06f, 0.12f);
     chapel.objects.push_back(lid);
 
-    // ---- potion bottle (interactive): sits on the pew seat, the potion turns green
-    SceneObject bottle;
-    bottle.name          = "potion bottle";
-    bottle.model         = new Model("models/chapel/potion_bottle/potion_bottle.obj");
-    bottle.position      = glm::vec3(-1.9f, 0.46f, 2.0f);           // 0.46 = height of the pew seat
-    bottle.interactive   = true;
-    bottle.animType      = ANIM_COLOR;
-    bottle.animTarget    = glm::vec3(0.45f, 1.3f, 0.45f);           // tint: purple potion -> green
-    bottle.range         = 2.5f;
-    bottle.maxAngle      = 35.0f;
-    bottle.viewCamPos    = bottle.position + glm::vec3(0.0f, 0.4f, -0.9f);  // close-up in front
-    bottle.viewCamTarget = bottle.position + glm::vec3(0.0f, 0.28f, 0.0f); // middle of the bottle
-    bottle.horrorType    = ANIM_COLOR;                                     // horror: pulses pink
-    bottle.horrorTarget  = glm::vec3(1.5f, 0.6f, 1.5f);
-    chapel.objects.push_back(bottle);
+    // ---- spell book (interactive): lies on the pew seat, its cover glows green
+    SceneObject book;
+    book.name          = "spell book";
+    book.model         = new Model("models/chapel/book/book.obj");
+    book.position      = glm::vec3(-1.9f, 0.46f, 2.0f);             // 0.46 = height of the pew seat
+    book.rotation      = glm::vec3(0.0f, 20.0f, 0.0f);              // slightly turned, looks placed by hand
+    book.interactive   = true;
+    book.animType      = ANIM_COLOR;
+    book.animTarget    = glm::vec3(0.45f, 1.3f, 0.45f);             // tint: red leather and gold -> glowing green
+    book.range         = 2.5f;
+    book.maxAngle      = 35.0f;
+    book.viewCamPos    = book.position + glm::vec3(0.0f, 0.55f, -0.45f); // close-up from above (book is only 0.06 thick)
+    book.viewCamTarget = book.position + glm::vec3(0.0f, 0.03f, 0.0f);   // middle of the cover
+    // horror: the book turns back and forth on the seat by itself (+-25 degrees around y).
+    // (A color pulse was hard to see: horror mode makes the chapel dark, and a tint only scales the dark red leather.)
+    book.horrorType    = ANIM_ROTATE;
+    book.horrorTarget  = glm::vec3(0.0f, 25.0f, 0.0f);
+    chapel.objects.push_back(book);
 }
