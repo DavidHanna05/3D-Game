@@ -1,5 +1,5 @@
 #pragma once
-// Player movement (WASD + boundaries), player model drawing and scene switching (M1)
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -11,7 +11,6 @@
 
 inline Model* playerModel = nullptr;
 
-// WASD moves playerPos along playerYaw (time-based) and keeps it inside the scene boundaries
 inline void updatePlayer(GLFWwindow* window)
 {
     float speed = 5.0f * deltaTime;
@@ -25,21 +24,12 @@ inline void updatePlayer(GLFWwindow* window)
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) move += right;
     if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) move -= right;
 
-    static float stepTimer = 0.0f;
-    if (glm::length(move) > 0.001f)
+    bool walking = glm::length(move) > 0.001f;
+    if (walking)
     {
         playerPos += glm::normalize(move) * speed;
-        stepTimer -= deltaTime;
-        if (stepTimer <= 0.0f)
-        {
-            playSound("sounds/footsteps.wav");
-            stepTimer = 0.45f;
-        }
     }
-    else
-    {
-        stepTimer = 0.0f;
-    }
+    setFootsteps(walking);
 
     Scene& s = scenes[currentScene];
     bool hitBoundary = false;
@@ -57,22 +47,21 @@ inline void updatePlayer(GLFWwindow* window)
     }
 }
 
-// draws the gravekeeper at playerPos rotated by playerYaw (hidden in first person)
 inline void drawPlayer(Shader& shader)
 {
     if (camMode == CAM_FIRST_PERSON || playerModel == nullptr) return;
 
     glm::mat4 model = glm::mat4(1.0f);
-    model = glm::translate(model, playerPos + glm::vec3(0.0f, 0.29f, 0.0f));
-    model = glm::rotate(model, glm::radians(-playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
-    model = glm::rotate(model, glm::radians(-90.0f), glm::vec3(1.0f, 0.0f, 0.0f));
-    model = glm::scale(model, glm::vec3(0.015f));
+    model = glm::translate(model, playerPos);
+
+    model = glm::rotate(model, glm::radians(180.0f - playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
+
+    model = glm::scale(model, glm::vec3(0.65f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);
 }
 
-// Z = Cemetery Grounds, X = Chapel Ruins, any time
 inline void handleSceneSwitch(GLFWwindow* window)
 {
     static bool zWasPressed = false;
@@ -90,6 +79,7 @@ inline void handleSceneSwitch(GLFWwindow* window)
     if (target != -1 && target != currentScene)
     {
         currentScene = target;
+        playSfx("scene");
         playerPos = scenes[currentScene].spawnPos;
         playerYaw = 0.0f;
         lookPitch = 0.0f;

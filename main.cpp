@@ -1,4 +1,3 @@
-// main.cpp (M1): window, GLAD, callbacks, deltaTime, render loop. Calls everyone's functions.
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <iostream>
@@ -25,7 +24,6 @@
 #include "objects_m3.h"
 #include "objects_m4.h"
 
-// ---- shared variables from globals.h and scene.h ----
 Camera     camera(glm::vec3(0.0f, 1.7f, 10.0f));
 float      deltaTime     = 0.0f;
 int        currentScene  = 0;
@@ -40,7 +38,6 @@ Scene      scenes[2];
 int scrWidth  = 1280;
 int scrHeight = 720;
 
-// updates viewport when the window is resized
 void framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
     scrWidth  = width;
@@ -48,7 +45,6 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height)
     glViewport(0, 0, scrWidth, scrHeight);
 }
 
-// forwards left mouse clicks to M2's on-screen view buttons
 void mouse_button_callback(GLFWwindow* window, int button, int action, int mods)
 {
     if (button == GLFW_MOUSE_BUTTON_LEFT && action == GLFW_PRESS)
@@ -94,6 +90,7 @@ int main()
 
     playerPos = scenes[0].spawnPos;
     initButtons();
+    initAudio();
 
     float lastFrame = 0.0f;
 
@@ -114,8 +111,9 @@ int main()
         handleLightKeys(window);
         handleInteraction(window);
         if (!inInteraction) updatePlayer(window);
+        else                setFootsteps(false);
         updateInteraction();
-        syncGateDoors();      // both gate doors open together
+        syncGateDoors();
         updateCamera();
 
         glClearColor(0.02f, 0.02f, 0.05f, 1.0f);
@@ -137,6 +135,7 @@ int main()
         glfwPollEvents();
     }
 
+    closeAudio();
     glfwTerminate();
     return 0;
 }
