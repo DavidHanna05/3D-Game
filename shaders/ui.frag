@@ -1,4 +1,4 @@
-#version 430 core
+#version 330 core
 // M2: 2D buttons - sample the button image, brighten the active one
 in vec2 TexCoord;
 out vec4 FragColor;
