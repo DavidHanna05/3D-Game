@@ -1,0 +1,7 @@
+# Converted from lantern.glb ("Lantern" by Skrisilence, CC-BY-4.0, sketchfab.com)
+
+newmtl lantern
+Kd 1 1 1
+map_Kd Textures/lantern_basecolor.png
+map_Ke Textures/lantern_emissive.jpg
+map_Bump Textures/lantern_normal.png
