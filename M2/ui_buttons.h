@@ -1,5 +1,5 @@
 #pragma once
-// 4 on-screen buttons: Top, Front, Side, Perspective (M2)
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -8,19 +8,16 @@
 
 #include "globals.h"
 #include "shader.h"
-#include "camera_control.h" // activeBtn + setViewMode (the buttons do the same as keys 1-4)
-// stbi_load comes from stb_image.h, already included (implementation defined) in model.h
+#include "camera_control.h"
 
-static Shader* uiShader = nullptr;     // shaders/ui.vert + ui.frag
+static Shader* uiShader = nullptr;
 static unsigned int btnVAO = 0;
-static unsigned int btnTex[4] = {0};   // Top, Front, Side, Perspective
+static unsigned int btnTex[4] = {0};
 
-// button rects in units of the window HEIGHT (top-left origin), so they stay square on any window
 static const float BTN_SIZE = 0.14f;
 static const float BTN_X = 0.02f;
 static const float BTN_Y[4] = {0.02f, 0.18f, 0.34f, 0.50f};
 
-// loads one button image into a texture (1x1 white fallback if the file is missing)
 static unsigned int loadButtonTexture(const char* path)
 {
     unsigned int tex;
@@ -46,13 +43,11 @@ static unsigned int loadButtonTexture(const char* path)
     return tex;
 }
 
-// loads shaders/ui.vert + ui.frag, the quad and the 4 textures from textures/ui/
 void initButtons()
 {
     uiShader = new Shader("shaders/ui.vert", "shaders/ui.frag");
 
-    // one unit quad (0..1) with matching UVs, moved/scaled into place per button when drawing
-    float verts[] = { // pos       uv
+    float verts[] = {
         0.0f, 0.0f,   0.0f, 0.0f,
         1.0f, 0.0f,   1.0f, 0.0f,
         1.0f, 1.0f,   1.0f, 1.0f,
@@ -67,9 +62,9 @@ void initButtons()
     glBufferData(GL_ARRAY_BUFFER, sizeof(verts), verts, GL_STATIC_DRAW);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ebo);
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(idx), idx, GL_STATIC_DRAW);
-    glEnableVertexAttribArray(0); // position
+    glEnableVertexAttribArray(0);
     glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
-    glEnableVertexAttribArray(1); // texture coordinates
+    glEnableVertexAttribArray(1);
     glVertexAttribPointer(1, 2, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)(2 * sizeof(float)));
     glBindVertexArray(0);
 
@@ -79,7 +74,6 @@ void initButtons()
     btnTex[3] = loadButtonTexture("textures/ui/btn_persp.jpeg");
 }
 
-// draws the 4 buttons (orthographic projection, depth test off), active one highlighted
 void drawButtons()
 {
     if (!uiShader) return;
@@ -89,7 +83,7 @@ void drawButtons()
 
     glDisable(GL_DEPTH_TEST);
     uiShader->use();
-    // ortho over the window in height units, y down (same space as handleButtonClick)
+
     uiShader->setMat4("projection", glm::ortho(0.0f, aspect, 1.0f, 0.0f));
     uiShader->setInt("buttonTex", 0);
 
@@ -109,12 +103,11 @@ void drawButtons()
     glEnable(GL_DEPTH_TEST);
 }
 
-// mouse click at window position (x, y): same as keys 1-4 when inside a button
 void handleButtonClick(double x, double y, int w, int h)
 {
-    if (inInteraction) return; // view switching is blocked during an interaction
+    if (inInteraction) return;
     if (h == 0) return;
-    float mx = (float)x / (float)h; // height units, same space as the button rects
+    float mx = (float)x / (float)h;
     float my = (float)y / (float)h;
     for (int i = 0; i < 4; i++)
     {

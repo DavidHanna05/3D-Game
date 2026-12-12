@@ -1,6 +1,5 @@
 #pragma once
-// Lighting (M3): moon (directional), 4 point lights, flashlight (spotlight)
-// Same lights as Lab 5 6_multiple_lights.cpp, but placed for our two scenes
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -11,13 +10,9 @@
 #include "shader.h"
 #include "audio.h"
 
-// ---- where the lights are ----
-// point light 0: inside the lantern (Scene A) and on the candle stand (Scene B)
-const glm::vec3 lanternPos     = glm::vec3(-0.4f, 0.0f, 1.2f);    // same as lantern.position in objects_m2.h
-const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);    // M3 puts the candle stand here
+const glm::vec3 lanternPos     = glm::vec3(-0.4f, 0.0f, 1.2f);
+const glm::vec3 candleStandPos = glm::vec3(2.5f, 0.0f, -6.0f);
 
-// point lights 1-3: the will-o-wisps float in small circles around these points
-// (kept in open space, away from the models, so they do not wash them in one color)
 const glm::vec3 wispCircleCenters[3] = {
     glm::vec3( 6.0f, 2.5f,  2.0f),
     glm::vec3(-2.0f, 2.5f,  2.0f),
@@ -25,11 +20,9 @@ const glm::vec3 wispCircleCenters[3] = {
 };
 const float wispCircleRadius = 1.5f;
 
-// ---- light switches ----
-inline bool lightColorAnimationOn = false;   // L key: wisps change color, moon fades in and out
-inline bool flashlightOn          = true;    // K key: flashlight on / off
+inline bool lightColorAnimationOn = false;
+inline bool flashlightOn          = true;
 
-// L toggles the light color animation, K toggles the flashlight (once per press, not every frame)
 inline void handleLightKeys(GLFWwindow* window)
 {
     static bool lKeyWasDown = false;
@@ -52,7 +45,6 @@ inline void handleLightKeys(GLFWwindow* window)
     kKeyWasDown = kKeyIsDown;
 }
 
-// sets all uniforms of point light number lightIndex (same values as the lab)
 inline void setPointLight(Shader& shader, int lightIndex, glm::vec3 position, glm::vec3 color)
 {
     std::string uniformName = "pointLights[" + std::to_string(lightIndex) + "]";
@@ -65,54 +57,48 @@ inline void setPointLight(Shader& shader, int lightIndex, glm::vec3 position, gl
     shader.setFloat(uniformName + ".quadratic", 0.032f);
 }
 
-// sends every light of the current scene to the shader (called once per frame)
 inline void applyLights(Shader& shader)
 {
     float secondsSinceStart = (float)glfwGetTime();
     shader.setFloat("material.shininess", 32.0f);
 
-    // ---------- 1. directional light: the moon ----------
-    glm::vec3 moonColor = glm::vec3(0.4f, 0.45f, 0.6f);                 // cold blue-white
-    if (currentScene == 1) moonColor = moonColor * 0.8f;                // a bit weaker inside the chapel ruins
-    if (lightColorAnimationOn)                                          // L: fades in and out
+    glm::vec3 moonColor = glm::vec3(0.4f, 0.45f, 0.6f);
+    if (currentScene == 1) moonColor = moonColor * 0.8f;
+    if (lightColorAnimationOn)
         moonColor = moonColor * (0.5f + 0.5f * sin(secondsSinceStart));
-    if (horrorOn) moonColor = moonColor * 0.1f;                         // horror: almost dark
+    if (horrorOn) moonColor = moonColor * 0.1f;
 
     shader.setVec3("dirLight.direction", -0.2f, -1.0f, -0.3f);
-    shader.setVec3("dirLight.ambient", moonColor * 0.35f);              // enough to read the textures in the dark
+    shader.setVec3("dirLight.ambient", moonColor * 0.35f);
     shader.setVec3("dirLight.diffuse", moonColor);
     shader.setVec3("dirLight.specular", moonColor * 0.5f);
 
-    // ---------- 2. point light 0: lantern or candle flame ----------
-    glm::vec3 flameLightPosition = lanternPos + glm::vec3(0.0f, 0.6f, 0.0f);          // just above the lantern (about 0.4 tall)
+    glm::vec3 flameLightPosition = lanternPos + glm::vec3(0.0f, 0.6f, 0.0f);
     if (currentScene == 1)
-        flameLightPosition = candleStandPos + glm::vec3(0.0f, 1.5f, 0.0f);            // at the candle flames (stand about 1.6 tall)
+        flameLightPosition = candleStandPos + glm::vec3(0.0f, 1.5f, 0.0f);
 
-    glm::vec3 flameLightColor = glm::vec3(1.0f, 0.7f, 0.3f);                          // warm orange
-    if (horrorOn) flameLightColor = flameLightColor * (rand() % 100 / 100.0f);        // horror: random brightness = flicker
+    glm::vec3 flameLightColor = glm::vec3(1.0f, 0.7f, 0.3f);
+    if (horrorOn) flameLightColor = flameLightColor * (rand() % 100 / 100.0f);
     setPointLight(shader, 0, flameLightPosition, flameLightColor);
 
-    // ---------- 3. point lights 1-3: the wisps ----------
     for (int wispIndex = 0; wispIndex < 3; wispIndex++)
     {
-        float wispAngle = secondsSinceStart + wispIndex;                // each wisp is one step ahead of the previous one
+        float wispAngle = secondsSinceStart + wispIndex;
 
-        // moves in a circle around its center: cos for x, sin for z
         glm::vec3 wispPosition = wispCircleCenters[wispIndex]
             + glm::vec3(cos(wispAngle) * wispCircleRadius, 0.0f, sin(wispAngle) * wispCircleRadius);
 
-        glm::vec3 wispColor = glm::vec3(0.3f, 0.8f, 0.9f);              // ghostly blue-green
-        if (lightColorAnimationOn)                                      // L: color changes over time (each channel 0..1)
+        glm::vec3 wispColor = glm::vec3(0.3f, 0.8f, 0.9f);
+        if (lightColorAnimationOn)
             wispColor = glm::vec3(sin(wispAngle), cos(wispAngle), 1.0f) * 0.5f + 0.5f;
         if (horrorOn)
-            wispColor = glm::vec3(1.0f, 0.0f, 0.0f);                    // horror: blood red
+            wispColor = glm::vec3(1.0f, 0.0f, 0.0f);
 
-        setPointLight(shader, wispIndex + 1, wispPosition, wispColor * 0.5f);   // * 0.5: wisps are softer than the flame
+        setPointLight(shader, wispIndex + 1, wispPosition, wispColor * 0.5f);
     }
 
-    // ---------- 4. spotlight: the flashlight on the camera ----------
     bool flashlightShining = flashlightOn;
-    if (horrorOn && rand() % 100 < 15) flashlightShining = false;       // horror: off in 15% of frames = flicker
+    if (horrorOn && rand() % 100 < 15) flashlightShining = false;
 
     shader.setBool("flashlightOn", flashlightShining);
     shader.setVec3("spotLight.position", camera.Position);
@@ -123,6 +109,6 @@ inline void applyLights(Shader& shader)
     shader.setFloat("spotLight.constant", 1.0f);
     shader.setFloat("spotLight.linear", 0.09f);
     shader.setFloat("spotLight.quadratic", 0.032f);
-    shader.setFloat("spotLight.cutOff", glm::cos(glm::radians(12.5f)));       // full brightness inside 12.5 degrees
-    shader.setFloat("spotLight.outerCutOff", glm::cos(glm::radians(17.5f)));  // fades out to 17.5 degrees
+    shader.setFloat("spotLight.cutOff", glm::cos(glm::radians(12.5f)));
+    shader.setFloat("spotLight.outerCutOff", glm::cos(glm::radians(17.5f)));
 }

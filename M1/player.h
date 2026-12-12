@@ -1,5 +1,5 @@
 #pragma once
-// Player movement (WASD + boundaries), player model drawing and scene switching (M1)
+
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
@@ -11,7 +11,6 @@
 
 inline Model* playerModel = nullptr;
 
-// WASD moves playerPos along playerYaw (time-based) and keeps it inside the scene boundaries
 inline void updatePlayer(GLFWwindow* window)
 {
     float speed = 5.0f * deltaTime;
@@ -30,7 +29,7 @@ inline void updatePlayer(GLFWwindow* window)
     {
         playerPos += glm::normalize(move) * speed;
     }
-    setFootsteps(walking);                                  // bonus: footsteps while moving
+    setFootsteps(walking);
 
     Scene& s = scenes[currentScene];
     bool hitBoundary = false;
@@ -48,25 +47,21 @@ inline void updatePlayer(GLFWwindow* window)
     }
 }
 
-// draws the gravekeeper at playerPos rotated by playerYaw (hidden in first person)
 inline void drawPlayer(Shader& shader)
 {
     if (camMode == CAM_FIRST_PERSON || playerModel == nullptr) return;
 
     glm::mat4 model = glm::mat4(1.0f);
     model = glm::translate(model, playerPos);
-    // The gravekeeper asset faces the opposite direction from the game forward vector.
-    // Add 180 degrees so third-person views show the character's back from behind.
+
     model = glm::rotate(model, glm::radians(180.0f - playerYaw), glm::vec3(0.0f, 1.0f, 0.0f));
-    // The supplied gravedigger GLB is authored at roughly human scale.
-    // Keep a small correction factor so it fits the project's world units.
+
     model = glm::scale(model, glm::vec3(0.65f));
     shader.setMat4("model", model);
     shader.setVec3("tint", glm::vec3(1.0f));
     playerModel->Draw(shader);
 }
 
-// Z = Cemetery Grounds, X = Chapel Ruins, any time
 inline void handleSceneSwitch(GLFWwindow* window)
 {
     static bool zWasPressed = false;
@@ -84,7 +79,7 @@ inline void handleSceneSwitch(GLFWwindow* window)
     if (target != -1 && target != currentScene)
     {
         currentScene = target;
-        playSfx("scene");                                   // bonus: scene switch sound
+        playSfx("scene");
         playerPos = scenes[currentScene].spawnPos;
         playerYaw = 0.0f;
         lookPitch = 0.0f;

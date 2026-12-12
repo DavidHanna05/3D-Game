@@ -1,5 +1,5 @@
 #version 430 core
-// M2: 2D buttons - unit quad placed/scaled by "model" inside an orthographic "projection"
+
 layout (location = 0) in vec2 aPos;
 layout (location = 1) in vec2 aTexCoord;
 
